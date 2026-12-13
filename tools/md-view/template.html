@@ -2,25 +2,29 @@
 <title>{{TITLE}}</title>
 <meta name="claude:search" content="{{SEARCH}}">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#ddd,#333);--head:light-dark(#f4f4f4,#1d1d1d);--acc:light-dark(#c2381a,#ff7a57)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#ddd,#333);--head:light-dark(#f4f4f4,#1d1d1d);--ember:light-dark(#c2381a,#ff7a57);--amber:light-dark(#b45309,#f59e0b);--tag:light-dark(#0969da,#4493f8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 main{max-width:1240px;margin:0 auto;padding:24px 20px 48px;text-align:start}
 .src{color:var(--mute);font-size:13px;margin:0 0 4px}
 h1{font-size:40px;line-height:1.05;margin:0 0 12px}
-h2{font-size:24px;margin:36px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+h2{font-size:24px;margin:36px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ember)}
 h3{font-size:18px;margin:24px 0 8px}
 p,li{max-width:75ch}
 table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
 th{background:var(--head)}
-td:first-child{font-weight:700;white-space:nowrap}
+.idcol td:first-child{font-weight:700;white-space:nowrap}
 code{font-size:.9em;padding:0 4px;border-radius:4px;background:var(--head);overflow-wrap:anywhere}
-a{color:light-dark(#b45309,#f59e0b);text-decoration:underline;font-style:italic}
-strong{color:var(--acc);font-weight:700;text-decoration:none}
+a{color:var(--amber);text-decoration:underline;font-style:italic}
+strong{color:var(--ember);font-weight:700;text-decoration:none}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
-.wf{color:var(--acc);font-weight:600;text-decoration:none}
+.wf{color:var(--ember);font-weight:600;text-decoration:none}
+.mmd{margin:12px 0 20px}.mmd pre.mermaid{background:none;padding:0;text-align:center;overflow-x:auto}.mmd pre.mermaid svg{max-width:100%;height:auto}.mmd details{margin-top:6px;font-size:13px;color:var(--mute)}.mmd details pre{text-align:start;overflow-x:auto}
+.tag{display:inline-flex;align-items:center;gap:.3em;padding:0 .55em;border:1px solid color-mix(in srgb,var(--tag) 40%,transparent);border-radius:2em;background:color-mix(in srgb,var(--tag) 10%,transparent);color:var(--tag);font:600 .85em/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;vertical-align:.05em}.tag::before{content:'';inline-size:.9em;block-size:.9em;background:currentColor;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z'/></svg>") no-repeat center/contain;opacity:.7}
+td strong{color:inherit}
+em strong,strong em,td em strong,td strong em{color:var(--ember);font-weight:700;font-style:normal}
 td.empty{color:var(--mute);font-style:italic}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"></head><body><main>
