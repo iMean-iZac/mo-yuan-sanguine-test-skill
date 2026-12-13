@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#ddd,#333);--head:light-dark(#f4f4f4,#1d1d1d);--acc:light-dark(#c2381a,#ff7a57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 48px;text-align:start}
+.src{color:var(--mute);font-size:13px;margin:0 0 4px}
+h1{font-size:40px;line-height:1.05;margin:0 0 12px}
+h2{font-size:24px;margin:36px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+h3{font-size:18px;margin:24px 0 8px}
+p,li{max-width:75ch}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--head)}
+td:first-child{font-weight:700;white-space:nowrap}
+code{font-size:.9em;padding:0 4px;border-radius:4px;background:var(--head);overflow-wrap:anywhere}
+a{color:light-dark(#b45309,#f59e0b);text-decoration:underline;font-style:italic}
+strong{color:var(--acc);font-weight:700;text-decoration:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+.wf{color:var(--acc);font-weight:600;text-decoration:none}
+td.empty{color:var(--mute);font-style:italic}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"></head><body><main>
+<p class="src">{{SOURCE}}</p>
+{{BODY}}
+</main><script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i++;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script></body></html>
