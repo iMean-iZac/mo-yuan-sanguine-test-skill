@@ -10,6 +10,11 @@ Work in progress: nothing is released yet. The planned tools are:
 - an interactive test page for each in-game test round;
 - a skill that builds a round's test page from a stage plan.
 
+Already here:
+
+- [`tools/md-view/`](tools/md-view/README.md): renders any Markdown file (a stage plan, a results
+  file) as a clean page for reading, with left-aligned tables that wrap and stack on phones.
+
 How the tools fit into testing is described in the mod's
 [TESTING.md](https://github.com/iMean-iZac/mo-yuan-sanguine/blob/master/docs/TESTING.md).
 
