@@ -1,0 +1,24 @@
+[2026-12-14 16:59:18.5594624] Console created
+[2026-12-14 16:59:18.5691214] UE4SS - v4.0.0 - Git SHA #30afe5ff
+[2026-12-14 16:59:38.5411143] FArchiveState::ArIsError = 0x29
+[2026-12-14 16:59:39.2560511] Starting Lua mod 'ConsoleEnablerMod'
+[2026-12-14 16:59:39.3136265] [Lua] [BPModLoaderMod] Mods/BPModLoaderMod/load_order.txt not present or no matching mods, loading all BP mods in random order.
+[2026-12-14 16:59:39.3176066] Mod 'MoYuanSanguine' has enabled.txt, starting mod.
+[2026-12-14 16:59:39.3190505] [Lua] [MoYuanSanguine] [info] require log ok · path <GAME>\platform\steam\lua\?.lua;<GAME>\platform\steam\lua\?\init.lua;<GAME>\platform\steam\?.lua;<GAME>\platform\steam\?\init.lua;<GAME>\platform\steam\..\share\lua\5.4\?.lua;<GAME>\platform\steam\..\share\lua\5.4\?\init.lua;.\?.lua;.\?\init.lua;<GAME>/platform/steam/ue4ss/Mods/MoYuanSanguine/Scripts/?.lua;<GAME>/platform/steam/ue4ss/Mods/shared/?.lua;<GAME>/platform/steam/ue4ss/Mods/shared/?/?.lua
+[2026-12-14 16:59:39.3202966] [Lua] [MoYuanSanguine] [info] require game.probe ok
+[2026-12-14 16:59:39.3203719] [Lua] [MoYuanSanguine] [info] start 1.0.0+stage-2.1.1 · UE4SS 4.0.0 · Lua 5.4 · state 5cff
+[2026-12-14 16:59:39.3204553] [Lua] [MoYuanSanguine] [info] long-line 0100................................................................................................0200................................................................................................0300................................................................................................0400................................................................................................0500................................................................................................0600................................................................................................0700................................................................................................0800................................................................................................0900................................................................................................1000................................................................................................1100................................................................................................1200................................................................................................ end
+[2026-12-14 16:59:39.3204920] [Lua] [MoYuanSanguine] [info] line-break first
+second
+[2026-12-14 16:59:39.3207708] [Lua] [MoYuanSanguine] [info] paths mods folder ../../../platform/steam/ue4ss/Mods/ ok, Mods/ missing
+[2026-12-14 16:59:39.3214216] [Lua] [MoYuanSanguine] [info] config.json created with defaults · ../../../platform/steam/ue4ss/Mods/MoYuanSanguine/MoYuanSanguine.config.json
+[2026-12-14 16:59:39.3239205] [Lua] [MoYuanSanguine] [info] bridge folder found
+[2026-12-14 16:59:39.3261538] [RegisterHook] Registered native hook (5, 6) for Function /Script/Engine.PlayerController:ClientRestart
+[2026-12-14 16:59:39.3262159] [Lua] [MoYuanSanguine] [info] hook ClientRestart registered
+[2026-12-14 16:59:39.3262629] [Lua] [MoYuanSanguine] [info] console handler registered
+[2026-12-14 16:59:39.3263153] [Lua] [MoYuanSanguine] [info] events watch on
+[2026-12-14 16:59:39.3265491] Mod 'PBZModsMenuBridge' has enabled.txt, starting mod.
+[2026-12-14 16:59:39.3567270] [Lua] [PBZModsMenuBridge] indexed 1 mods with enabled.txt: MoYuanSanguine
+[2026-12-14 16:59:39.3583542] [Lua] [PBZModsMenuBridge] 0.3.1: checks 7 mods for saved settings every 250 ms (game thread)
+[2026-12-14 16:59:54.4671633] [Lua] [ConsoleEnabler] ConsoleKey[1]: Tilde
+[2026-12-14 16:59:54.4672650] [Lua] [ConsoleEnabler] ConsoleKey[2]: ²

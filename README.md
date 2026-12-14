@@ -4,16 +4,20 @@ Test tools for the [Mo Yuan Sanguine](https://github.com/iMean-iZac/mo-yuan-sang
 for **Phantom Blade Zero**, with a Claude skill so maintainers of the mod and its forks can run
 test rounds the same way.
 
-Work in progress: nothing is released yet. The planned tools are:
+Work in progress: nothing is released yet. Still to come:
 
-- a live log watcher for `UE4SS.log`;
 - an interactive test page for each in-game test round;
 - a skill that builds a round's test page from a stage plan.
 
 Already here:
 
+- [`tools/watch-log/`](tools/watch-log/README.md): shows `UE4SS.log` live, in colour, while you
+  play, and keeps following it when the game restarts.
 - [`tools/md-view/`](tools/md-view/README.md): renders any Markdown file (a stage plan, a results
   file) as a clean page for reading, with left-aligned tables that wrap and stack on phones.
+
+The PowerShell tools have [Pester](https://pester.dev/) tests in `tests/`, run by CI. To run
+them locally: `Invoke-Pester ./tests` (Pester 5).
 
 How the tools fit into testing is described in the mod's
 [TESTING.md](https://github.com/iMean-iZac/mo-yuan-sanguine/blob/master/docs/TESTING.md).
