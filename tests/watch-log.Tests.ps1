@@ -105,3 +105,40 @@ Describe 'Get-CleanModName' {
         Get-CleanModName " 'MoYuanSanguine'. " | Should -Be 'MoYuanSanguine'
     }
 }
+
+Describe 'Test-SaveLoad (-Probe)' {
+    BeforeAll {
+        $script:Loads = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'fixtures' 'save-loads-sample.log') -Encoding UTF8
+    }
+    It "the mod's [debug] hook ClientRestart line marks a save load" {
+        Test-SaveLoad '[2026-12-14 19:18:51.0937839] [Lua] [MoYuanSanguine] [debug] hook ClientRestart · state 2823' $Mod | Should -BeTrue
+    }
+    It 'the start-up line "hook ClientRestart registered" does not' {
+        Test-SaveLoad '[2026-12-14 19:14:02.9981442] [Lua] [MoYuanSanguine] [info] hook ClientRestart registered' $Mod | Should -BeFalse
+    }
+    It 'probe now, save-context and UE4SS lines do not' {
+        foreach ($text in 'probe now', 'save-context #2', 'Constructed CheatManager', 'Unregistering native pre-hook') {
+            Test-SaveLoad ($Loads | Where-Object { $_.Contains($text) } | Select-Object -First 1) $Mod | Should -BeFalse
+        }
+    }
+    It 'another mod logging the same text does not' {
+        Test-SaveLoad '[2026-12-14 19:18:51.0937839] [Lua] [OtherMod] [debug] hook ClientRestart · state 1' $Mod | Should -BeFalse
+    }
+    It 'the sample log has exactly 3 save loads, at 19:18:51, 19:20:55 and 19:29:27' {
+        $hits = @($Loads | Where-Object { Test-SaveLoad $_ $Mod })
+        $hits.Count | Should -Be 3
+        ($hits | ForEach-Object { $_.Substring(12, 8) }) -join ',' | Should -Be '19:18:51,19:20:55,19:29:27'
+    }
+}
+
+Describe 'Get-SaveLoadBar' {
+    It 'centres NEW SAVE LOADED in a line as wide as the window' {
+        $bar = Get-SaveLoadBar 41
+        $bar.Length | Should -Be 41
+        $bar.Trim() | Should -Be 'NEW SAVE LOADED'
+        $bar.IndexOf('N') | Should -Be 13
+    }
+    It 'never cuts the text in a narrow window' {
+        (Get-SaveLoadBar 5).Trim() | Should -Be 'NEW SAVE LOADED'
+    }
+}

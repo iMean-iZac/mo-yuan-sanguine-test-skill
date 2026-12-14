@@ -29,6 +29,7 @@ and PowerShell 7.
 | `-Path <file>` | The log to follow. Default `UE4SS.log` next to the script. |
 | `-OnlyMod` | Hides UE4SS, engine and other mods' lines; keeps your mod's lines, its starting line and the Bridge lines. |
 | `-Compact` | Shorter lines: only the time is kept from the date, and your mod's `[Lua] [<name>]` prefix is hidden. Without it, lines show exactly as in the file. |
+| `-Probe` | For probe rounds: a dark green line across the window, with NEW SAVE LOADED centred in it, just before each save load, so each save's lines form their own section. |
 | `-Tail <n>` | How many existing lines to show first. Default 40; `0` shows only new lines. |
 | `-Highlight 'a','b'` | Marks these words black on yellow. |
 
@@ -48,6 +49,7 @@ With `-Compact`, `[2026-12-14 16:59:39.3203719] [Lua] [MoYuanSanguine] [info] st
 | The "new log" bar after a game restart | Black on dark yellow |
 | Words given with `-Highlight` | Black on yellow |
 | Everything else (UE4SS, the engine, other mods) | Dark gray |
+| With `-Probe`: a `NEW SAVE LOADED` line before each save load | White on dark green, across the window |
 
 Only the level tags of your mod's own lines count: an engine line such as
 `FArchiveState::ArIsError = 0x29` stays dark gray. A line with no timestamp continues the line
@@ -56,6 +58,14 @@ before it (a line break inside one log call): it is indented and keeps that line
 To give some of your mod's lines their own colour, add rows to the `$ModRules` table at the top of
 the script. Each row is a regex on the message (after `[level] `) and a console colour; it replaces
 the colour of `[info]` and `[debug]` lines, while `[warn]` and `[error]` keep theirs.
+
+## Save loads (-Probe)
+
+During probe stages, the mod logs `[debug] hook ClientRestart ... state <id>` each time a save is
+loaded. With `-Probe`, the watcher prints a dark green `NEW SAVE LOADED` line just before that line, so the
+lines of each save are easy to keep apart. The main menu, the start-up line
+`hook ClientRestart registered` and a Ctrl+F7 `probe now` never get one. The markers are the
+`$SaveLoadMarkers` table at the top of the script; change it if the mod logs save loads differently.
 
 ## Game restarts
 
