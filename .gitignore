@@ -2,8 +2,9 @@
 dist/
 *.zip
 
-# Logs (UE4SS.log copies)
+# Logs (UE4SS.log copies), except the test samples
 *.log
+!tests/fixtures/*.log
 
 # OS and editor files
 .DS_Store
