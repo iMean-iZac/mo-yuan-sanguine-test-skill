@@ -13,9 +13,8 @@ writes and whether it uses the network.
 
 | Tool | Reads | Writes | Network |
 | --- | --- | --- | --- |
+| `tools/watch-log/watch-log.ps1` | `UE4SS.log` (opened read-only and shared, so the game keeps writing it), and the folder names in `Mods\` for a typo warning | Nothing | None |
 | `tools/md-view/md-view.py` | The Markdown file it is given, and `template.html` | The HTML file it is told to write | None. The page it writes loads its font from Google Fonts when opened (system fonts offline), and, only when the document has a Mermaid chart, Mermaid 12.4.1 from jsDelivr. |
-
-The planned log watcher only reads `UE4SS.log`.
 
 ## Supported versions
 
