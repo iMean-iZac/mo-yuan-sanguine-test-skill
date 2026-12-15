@@ -27,6 +27,7 @@
       black on dark yellow   the "new log" bar after a game restart
       black on yellow        words given with -Highlight
       dark gray              everything else: UE4SS, the engine and other mods (hidden with -OnlyMod)
+      white on dark green    with -Probe: a NEW SAVE LOADED line across the window before each save load
 
     A line without a timestamp continues the line before it (a line break inside one log call):
     it takes that line's colour, indented.
@@ -46,6 +47,12 @@
     Shorter lines: the date is hidden (only the time is kept, to the millisecond) and your mod's
     "[Lua] [<name>]" prefix is removed. Without it, lines show exactly as in the file.
 
+.PARAMETER Probe
+    For probe rounds: prints a dark green line across the window, with NEW SAVE LOADED centred in it,
+    just before each save load,
+    so every save's lines form their own section. A save load is the mod's probe line
+    "[debug] hook ClientRestart" (see $SaveLoadMarkers).
+
 .PARAMETER Tail
     How many existing lines to show at the start. Default 40. Use 0 to show only new lines.
 
@@ -60,6 +67,7 @@ param(
     [string]$Path = (Join-Path $PSScriptRoot 'UE4SS.log'),
     [switch]$OnlyMod,
     [switch]$Compact,
+    [switch]$Probe,
     [int]$Tail = 40,
     [string[]]$Highlight = @()
 )
@@ -71,6 +79,12 @@ param(
 # Colour names: Black DarkBlue DarkGreen DarkCyan DarkRed DarkMagenta DarkYellow Gray
 #               DarkGray Blue Green Cyan Red Magenta Yellow White
 $ModRules = @()
+
+# With -Probe: lines that mark a save load, as regexes on your mod's message (after "[level] ").
+# Each one gets a NEW SAVE LOADED line just before it. The mod's probe builds log
+# "[debug] hook ClientRestart ... state <id>" at each save load ("hook ClientRestart registered"
+# at start-up is not one). Keep this file ASCII: Windows PowerShell 5.1 reads it as ANSI.
+$SaveLoadMarkers = @('^hook ClientRestart (?!registered)')
 
 $TimeRx = '^\[(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}\.\d{3})\d*\] '
 
@@ -117,6 +131,29 @@ function Get-LineColor([string]$kind, [string]$line = '', [array]$rules = $ModRu
     }
 }
 
+function Test-SaveLoad([string]$line, [string]$modName, [array]$markers = $SaveLoadMarkers) {
+    # True when the line is one of your mod's lines that marks a save load.
+    if (-not $modName) { return $false }
+    $m = [regex]::Match($line, $TimeRx.TrimEnd(' ') + ' \[Lua\] \[' + [regex]::Escape($modName) + '\] \[\w+\] ?(.*)$')
+    if (-not $m.Success) { return $false }
+    foreach ($marker in $markers) { if ($m.Groups[3].Value -match $marker) { return $true } }
+    return $false
+}
+
+function Get-SaveLoadBar([int]$width) {
+    # The text centred in a line of spaces, as wide as the window.
+    $text = 'NEW SAVE LOADED'
+    $width = [Math]::Max($width, $text.Length + 2)
+    $left = [Math]::Floor(($width - $text.Length) / 2)
+    return (' ' * $left) + $text + (' ' * ($width - $left - $text.Length))
+}
+
+function Write-SaveLoadLine {
+    $width = 80
+    try { $width = [Math]::Max(20, $Host.UI.RawUI.WindowSize.Width - 1) } catch { }
+    Write-Host (Get-SaveLoadBar $width) -ForegroundColor White -BackgroundColor DarkGreen
+}
+
 function Test-Shown([string]$kind, [bool]$onlyMod) {
     return (-not $onlyMod) -or ($kind -ne 'other')
 }
@@ -147,6 +184,7 @@ function Write-LogLine([string]$line) {
         $script:Last = @{ Kind = $kind; Color = $color; Back = $back }
     }
     if (-not (Test-Shown $kind $OnlyMod)) { return }
+    if ($Probe -and (Test-SaveLoad $line $Mod)) { Write-SaveLoadLine }
     $style = @{ ForegroundColor = $color }
     if ($back) { $style.BackgroundColor = $back }
     $words = @($Highlight | Where-Object { $_ -and $shown.Contains($_) })
