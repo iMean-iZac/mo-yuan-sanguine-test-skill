@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: page title and search words (stage, name, run). -->
+<title>Mo Yuan Sanguine 0.0.0 Probe: Example stage, run 1</title>
+<meta name="claude:search" content="Mo Yuan Sanguine test round page">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a test pilot's checklist: calm, exact, nothing decorative.
+   IDEA: a flight-test card, one row per case, ticked off in order.
+   PICTURE: the checklist itself, with a segmented progress strip in the header band.
+   COLOUR and TYPE: deep green band, lime-white, coral for trouble; Inter Tight + Inter, mono for log lines.
+   LAYOUT: band with title, progress and legend; cases stacked; damage sheet and results at the foot. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201c,#e8efe9);--mute:light-dark(#5b6b65,#9db0a8);
+--line:light-dark(#dfe6e2,#26332e);--panel:light-dark(#f4f8f5,#16211d);
+--band:#00463c;--lime:#e6f5c8;--coral:#ff6f59;
+--in:light-dark(#0b5cad,#8cc4ff);--inbg:light-dark(#eaf3fd,#132538);
+--log:light-dark(#0b6b3a,#8fe0b0);--logbg:light-dark(#ecf7f0,#12261b);
+--no:light-dark(#b42318,#ff9b8c);--nobg:light-dark(#fdeceb,#2d1614);
+--pass:light-dark(#0b7a43,#5fd394);--conf:light-dark(#a15c00,#ffc061);--fail:light-dark(#c4320a,#ff8a75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:16px max(5vw,16px)}
+.top{background:var(--band);color:#fff}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:700 clamp(26px,3.6vw,38px)/1.05 "Inter Tight",sans-serif;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--lime);margin:0 0 12px;font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:0 0 8px}
+.strip a{height:34px;border-radius:5px;background:rgba(255,255,255,.14);color:#fff;font:600 12px/34px Inter;text-align:center;text-decoration:none}
+.strip a.pass{background:#2fa66a}.strip a.confirm{background:#e0a030;color:#1b1300}.strip a.fail{background:var(--coral);color:#2a0700}
+.count{font-size:14px;color:var(--lime)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:#fff}
+.i{color:var(--in);background:var(--inbg);border:1px solid color-mix(in srgb,var(--in) 35%,transparent);border-radius:5px;padding:0 5px;font-weight:600;white-space:nowrap}
+.l,.n{font:500 13.5px/1.5 "JetBrains Mono",Consolas,monospace;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.l{color:var(--log);background:var(--logbg)}.n{color:var(--no);background:var(--nobg);text-decoration:line-through;text-decoration-thickness:1px}
+.top .i,.top .l,.top .n{filter:none}
+.rules{background:var(--panel);border-bottom:1px solid var(--line);font-size:15px}
+.rules p{margin:0}
+.case{border:1px solid var(--line);border-radius:10px;margin:0 0 16px;scroll-margin-top:16px;background:var(--bg)}
+.case.pass{border-color:color-mix(in srgb,var(--pass) 55%,var(--line))}.case.confirm{border-color:color-mix(in srgb,var(--conf) 55%,var(--line))}.case.fail{border-color:color-mix(in srgb,var(--fail) 60%,var(--line))}
+.head{display:flex;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
+.case.collapsed .head{border-bottom:0}.case.collapsed .body,.case.collapsed .dmg,.case.collapsed .foot{display:none}
+.st{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 Inter;border:2px solid var(--line);color:var(--mute)}
+.st.pass{background:var(--pass);border-color:var(--pass);color:#fff}.st.confirm{background:var(--conf);border-color:var(--conf);color:#1b1300}.st.fail{background:var(--fail);border-color:var(--fail);color:#fff}
+button.fold{flex:none;width:44px;min-height:44px;padding:0;border:0;background:transparent;font-size:18px;color:var(--mute)}
+button.fold span{display:inline-block;transition:transform .2s}.case.collapsed button.fold span{transform:rotate(-90deg)}
+.dmg{padding:10px 16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.dmg h3{font:600 13px Inter;color:var(--mute);margin:0}
+.id{font:700 15px "Inter Tight";background:var(--band);color:#fff;border-radius:6px;padding:3px 9px;flex:none}
+.head h2{font:600 18px/1.25 "Inter Tight";margin:0;flex:1}
+.chip{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;flex:none}
+.chip.pass{color:var(--pass);background:color-mix(in srgb,var(--pass) 14%,transparent)}
+.chip.confirm{color:var(--conf);background:color-mix(in srgb,var(--conf) 16%,transparent)}
+.chip.fail{color:var(--fail);background:color-mix(in srgb,var(--fail) 15%,transparent)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.col{padding:12px 16px}.col+.col{border-left:1px solid var(--line)}
+.col h3{font:600 13px Inter;color:var(--mute);margin:0 0 6px}
+ul.chk{list-style:none;margin:0;padding:0}
+ul.chk li{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+ul.chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--band)}
+ul.chk label{cursor:pointer;overflow-wrap:anywhere}
+ul.chk input:checked+label{opacity:.55}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 10px 10px}
+button{font:600 15px Inter;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+button.b-pass[aria-pressed=true]{background:var(--pass);color:#fff;border-color:var(--pass)}
+button.b-confirm[aria-pressed=true]{background:var(--conf);color:#1b1300;border-color:var(--conf)}
+button.b-fail[aria-pressed=true]{background:var(--fail);color:#fff;border-color:var(--fail)}
+.note{flex:1 1 220px;font:15px Inter;min-height:44px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.sheet{display:grid;gap:10px;margin:10px 0 6px}
+.row{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.row.ref{border-color:color-mix(in srgb,var(--band) 45%,var(--line));background:var(--panel)}
+.rl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:6px}
+.rl b{color:var(--ink);font-weight:600}
+.tag{font:600 12px Inter;padding:1px 8px;border-radius:99px;background:light-dark(#5f6b67,#7d8a85);color:#fff}
+.tag.s{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.eq{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:16px}
+.eq input[readonly]{background:var(--panel);color:var(--ink);border-style:dashed}
+.eq input{width:5.2em;font:16px "JetBrains Mono",monospace;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.eq .w{white-space:nowrap}
+.eq button{margin-left:auto}
+.pct{font:600 14px Inter;color:var(--mute);margin-top:6px;min-height:20px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.pct:empty{display:none}
+.ok{color:var(--pass)}.bad{color:var(--fail)}
+h2.sec{font:700 24px/1.1 "Inter Tight";margin:0 0 6px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button.primary{background:var(--band);color:#fff;border-color:var(--band)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;margin:12px 0 0}
+.sendst{font-size:14px;color:var(--mute);margin-top:8px;min-height:20px}
+.dlg{display:none;margin-top:10px;padding:12px;border:1px solid var(--fail);border-radius:8px}
+.dlg.open{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.small{font-size:13px;color:var(--mute)}
+.final{display:grid;gap:14px;margin-top:14px}
+.final label{display:block;font:600 15px Inter;margin-bottom:4px}
+.final textarea{width:100%;font:15px Inter;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.final textarea#wlog{font:13px/1.45 "JetBrains Mono",Consolas,monospace;white-space:pre;overflow-wrap:normal}
+#wcmd{white-space:normal;overflow-wrap:anywhere}
+.setup{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0}
+.setup legend{font:600 15px Inter;padding:0 4px}
+.setup .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.setup label{font:500 13px Inter;color:var(--mute);margin:0}
+.setup input{width:100%;font:15px Inter;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.setup select{width:100%;font:15px Inter;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.setup .asin{display:flex;align-items:center;gap:8px;margin:0 0 10px}.setup .asin input{width:20px;min-height:20px;margin:0}.setup .asin label{margin:0;color:var(--ink);font:500 15px Inter}.setup .asin select{width:auto;min-width:90px}.setup select:disabled{opacity:.45;background:var(--line);cursor:not-allowed}
+.setup .chkf{display:flex;align-items:center;gap:8px;align-self:end;min-height:40px}.setup .chkf input{width:20px;min-height:20px;margin:0}.setup .chkf label{margin:0;color:var(--ink)}
+.setup .wide{grid-column:span 2}.setup .wide textarea{width:100%;font:15px/1.4 Inter;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}@media (max-width:560px){.setup .wide{grid-column:auto}}
+.setup .togw{display:flex}.setup .togw input{flex:1;min-width:0;border-radius:8px 0 0 8px;border-right:0;height:40px;box-sizing:border-box}.setup .tog{flex:0 0 40px;width:40px;height:40px;box-sizing:border-box;min-height:0;padding:0;margin:0;border:1px solid var(--line);border-left:0;background-clip:padding-box;border-radius:0 8px 8px 0;font:700 20px/38px Inter;color:#fff;background-color:#1a7f37;cursor:pointer}.setup .tog[aria-pressed="false"]{background-color:#cf222e}
+.lex{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0 0 12px;padding:0}.lex dt{font-weight:600;margin:0}.lex dd{margin:0}@media (max-width:560px){.lex{grid-template-columns:1fr}.lex dd{margin-bottom:6px}}
+.fname{font:500 13px "JetBrains Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
+@media(max-width:700px){.body{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}.strip a{height:28px;line-height:28px;font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.case{transition:border-color .25s}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1 id="h1"></h1>
+<p class="sub" id="sub"></p>
+<nav class="strip" id="strip" aria-label="Cases"></nav>
+<div class="count" id="count"></div>
+<div class="legend"><span><span class="i">Input</span> what you press or set</span><span><span class="l">log line</span> find it in the UE4SS log</span><span><span class="n">log line</span> must not appear</span></div>
+</div></header>
+
+<!-- EDIT: rules. The lexicon (term, then definition) keeps Reload, Relaunch and Live log as they are; keep Probe key for probe builds, drop it otherwise, and add a term only when the round uses it. The paragraph below: keep "Never save the game", then this round's Setup, and when useful "Not in this round" and "Assumed, not checked yet". -->
+<section class="band rules"><div class="wrap">
+<dl class="lex">
+<dt>Reload</dt><dd>System menu, quit to the main menu, load the save.</dd>
+<dt>Relaunch</dt><dd>Quit the game completely and start it again.</dd>
+<dt>Live log</dt><dd>Before starting the game, open PowerShell in <b>PBZ\platform\steam\ue4ss\</b> and run <span class="i" id="wcmd"></span> (watch-log 0.2.0). The mod's lines show in colour; its start line is white on dark blue.</dd>
+<dt>Probe key</dt><dd>The modifier chosen in Mods Menu, row <b>Probe keys</b> (Ctrl by default, Alt or AltGr), held with an F key of the probe.</dd>
+</dl>
+<p><b>Never save the game.</b> <b>Setup:</b> PBZModLoader, Mods Menu and its Bridge enabled; every other mod disabled; the saves used backed up. <b>Not in this round:</b> what this round leaves out. <b>Assumed, not checked yet:</b> what the cases take for granted; write what you saw in the notes.</p>
+</div></section>
+
+<main class="band"><div class="wrap">
+<div id="cases"></div>
+
+<section class="case" id="damage" style="padding:16px">
+<h2 class="sec">Damage sheet</h2>
+<p class="small" style="margin:0">Read-only: every damage line from the cases in one place. The first line at each scale is that scale's reference. Only the total damage is compared: as a percentage of the x1 reference, and as a match against the line's own reference.</p>
+<div class="sheet" id="sheet"></div>
+</section>
+
+<section style="margin-top:8px">
+<h2 class="sec">Send the results</h2>
+<p class="small" style="margin:0"><b>Send to Claude</b> posts the results to the thread, and attaches the UE4SS log as a file. <b>Copy results</b> gives the same results as a Markdown file in the results template v1 shape: paste it into <b>docs/testing/results/</b> under the name shown below. Progress is kept in this browser only.</p>
+<div class="final">
+<fieldset class="setup"><legend>Round setup</legend><div class="grid" id="setup"></div></fieldset>
+<fieldset class="setup" id="sctx"><legend>Save context</legend>
+<div class="asin"><input type="checkbox" id="sc-as" data-sc="as"><label for="sc-as">As in run</label><select id="sc-asrun" data-sc="asrun" disabled aria-label="Reference run"><option value=""></option></select></div>
+<div class="grid">
+<div><label for="sc-slot">Name / slot</label><select id="sc-slot" data-sc="slot"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
+<div><label for="sc-ng">NG+ level</label><select id="sc-ng" data-sc="ng"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+<div class="chkf"><input type="checkbox" id="sc-temp" data-sc="temp"><label for="sc-temp">Tempering (the default Sanguine is tempered)</label></div>
+<div><label for="sc-bell">Bell point</label><input id="sc-bell" data-sc="bell" type="text"></div>
+<div><label for="sc-w1">Weapons equipped: Slot 1</label><input id="sc-w1" data-sc="w1" type="text"></div>
+<div><label for="sc-w2">Weapons equipped: Slot 2</label><input id="sc-w2" data-sc="w2" type="text"></div>
+</div></fieldset>
+<div><label for="rnote">Notes for the whole round</label><textarea id="rnote" rows="3" placeholder="Anything that does not belong to one case: what you noticed, questions, ideas"></textarea></div>
+<div><label for="wlog">UE4SS log</label><textarea id="wlog" rows="6" spellcheck="false" placeholder="After the last case: open PBZ\platform\steam\ue4ss\UE4SS.log in Notepad, press Ctrl+A, Ctrl+C, and paste here (before you relaunch the game, which starts a new log)"></textarea>
+<div class="small">Sent as the file <span class="fname" id="fname"></span> <span id="wsize"></span></div></div>
+<div class="small">Results file: <span class="fname" id="rname"></span></div>
+</div>
+<div class="act">
+<button class="primary" id="send" disabled>Send to Claude</button>
+<button id="copy">Copy results</button>
+<button id="copylog">Copy log</button>
+<button id="next">Go to next case</button>
+<button id="reset">Clear this round</button>
+</div>
+<div class="sendst" id="sendst" aria-live="polite">Checking whether sending is available...</div>
+<div class="dlg" id="dlg" role="alertdialog" aria-label="Clear this round"><span>Clear every tick, result, note and number?</span><button class="b-fail" aria-pressed="true" id="yes">Clear</button><button id="no">Keep</button></div>
+<pre id="out" hidden></pre>
+</section>
+</div></main>
+
+<script>
+{
+// ===== EDIT: round data. Everything below the next "=====" line stays as it is. =====
+// The stage under test. type: Probe, Feature or Tooling (Probe adds -Probe to the watch-log command).
+const STAGE = {id: '0.0.0', name: 'Example stage', type: 'Probe'};
+// This round's run number (run 1, run 2 ...) and the dev build under test.
+const RUN = 1;
+const BUILD = '1.0.0+stage-0.0.0.r1';
+// One line under the title: what changed since the last run, what this round checks.
+const SUB = 'Dev build, not pushed yet. What this round checks, in one or two sentences.';
+// The results file's Tested and Looking for lines (results template v1).
+const TESTED = 'What this round checks, and what changed since the last run.';
+const LOOKING = 'The result that makes the round pass.';
+// The setup the tester confirms or corrects in the Round setup box (the date is today's).
+// 'Save type' gets a wide two-line box.
+const SETUP = {'Game build': '', 'UE4SS': '4.0.0', 'Mods Menu': '1.5.0', 'Mods Menu UE4SS Bridge': '0.3.1', 'Save type': ''};
+// Setup fields that carry an enabled / disabled toggle (enabled by default), e.g. ['Damage Lab'].
+const TOGGLE = [];
+// {i:...} input, {l:...} log line to find, {n:...} line that must not appear, {b:...} bold.
+// Put a command meant to be copied last in its step, in its own {i:...}, with no full stop after it.
+const CASES = [
+ {id:'E-1',t:'Install and start',steps:['In UEMM, install {b:mo-yuan-sanguine-<build>-dev.zip} over the old build; check {b:MoYuanSanguine} is enabled.','Start the watcher (see the rules above), then {i:Relaunch} the game and wait on the main menu.'],
+  pass:['{l:start <build> · UE4SS 4.0.0 · Lua 5.4}','No {n:[error]}']},
+ {id:'E-2',t:'Game unchanged',steps:['Load a save and play about a minute.','Copy {b:UE4SS.log} into the box below (see its hint).'],
+  pass:['Moves, look and damage are the same as without the mod','No {n:[error]} in the whole log']}
+];
+// Damage is read from the mod's hit lines in UE4SS.log (docs/TESTING.md, Damage bench): keep SHEET = [].
+// The hand-written sheet below is the TypeScript version's ("[X] Dmg Instances ([Y] Hits) = [Z] dmg"), kept until
+// the hit-line sheet is decided: [key, caseId, label, scale]; the first line at each scale is its reference; a case lists its keys in dmg:[...].
+const SHEET = [];
+// Pictures shown above a case: {before: caseId, title, src, alt, caption}. src is a file published with the page.
+const FIGURES = [];
+// ===== End of round data =====
+// A new localStorage key per round, so old ticks never leak into a new round.
+const ROUND = `mys-${STAGE.id}-run${RUN}`;
+// The page title, and the first line of the results.
+const TITLE = `Mo Yuan Sanguine ${STAGE.id} ${STAGE.type}: ${STAGE.name}, run ${RUN} (build ${BUILD})`;
+const LABEL = {pass:'Pass',confirm:'To confirm',fail:'Not pass'};
+const ICON = {'':'',pass:'✓',confirm:'!',fail:'✗'};
+const F = ['x','y','z'];
+const sc = v => 'x' + v;
+const REF = {}; for (const [k,,, v] of SHEET) if (!(v in REF)) REF[v] = k;
+const isRef = k => Object.values(REF).includes(k);
+const row = k => SHEET.find(x => x[0] === k);
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = s => esc(s).replace(/\{([ilnb]):(.*?)\}/g, (_, k, v) => k === 'b' ? `<b>${v}</b>` : `<span class="${k}">${v}</span>`);
+const plain = s => s.replace(/\{[ilnb]:(.*?)\}/g, '$1');
+
+let S = {cases:{}, sheet:{}, fold:{}, setup:{}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(ROUND) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(ROUND, JSON.stringify(S)); } catch (e) {} };
+const st = id => (S.cases[id] = S.cases[id] || {status:'', ticks:{}, note:''});
+const slug = t => String(t).trim().replace(/[^A-Za-z0-9.]+/g, '_').replace(/^_+|_+$/g, '');
+const LOGNAME = `stage-${STAGE.id}-${slug(STAGE.name)}-run${RUN}-UE4SS.log`;
+const today = () => new Date().toISOString().slice(0, 10);
+const val0 = k => (S.setup && S.setup[k] !== undefined) ? S.setup[k] : (k === 'Date' ? today() : (SETUP[k] || ''));
+const togOn = k => !(S.setup && S.setup[k + ':on'] === false);
+const resultsName = () => `${val0('Date') || today()}-${STAGE.id}-run${RUN}.md`;
+const bytes = t => new TextEncoder().encode(t).length;
+const MAXC = 4000; // a comment holds at most 4 KiB
+const val = (k, f) => (S.sheet[k] && S.sheet[k][f]) || '';
+const z = k => { const t = val(k, 'z'); return t === '' ? NaN : parseFloat(t); };
+const line = k => F.every(f => val(k, f) === '') ? '' : `${val(k,'x') || '?'} Dmg Instances (${val(k,'y') || '?'} Hits) = ${val(k,'z') || '?'} dmg`;
+
+// One damage line. editable: in a case (inputs + Same as button); else read-only in the sheet.
+function lineHtml(k, editable) {
+  const [, id, t, v] = row(k), ref = isRef(k), p = editable ? 'd' : 's';
+  const box = (f, w) => `<input id="${p}-${k}-${f}" ${editable ? `data-d="${k}" data-f="${f}" inputmode="numeric"` : 'readonly tabindex="-1"'} autocomplete="off" aria-label="${esc(t)}: ${w}">`;
+  return `<div class="row${ref ? ' ref' : ''}"><div class="rl">${editable ? '' : `<span class="id">${id}</span>`}<b>${esc(t)}</b><span class="tag${ref ? '' : ' s'}">${ref ? sc(v) + ' reference' : sc(v)}</span></div>
+  <div class="eq">${box('x','damage instances')}<span class="w">Dmg Instances (</span>${box('y','hits')}<span class="w">Hits) =</span>${box('z','total damage')}<span class="w">dmg</span>
+  ${editable && !ref ? `<button type="button" data-same="${k}" data-label="Same as ${sc(v)} reference">Same as ${sc(v)} reference</button>` : ''}</div><div class="pct" id="${p}p-${k}"></div></div>`;
+}
+
+document.title = TITLE;
+document.getElementById('h1').textContent = TITLE.replace(/ \(build .*\)$/, '');
+document.getElementById('sub').textContent = SUB;
+document.getElementById('wcmd').textContent = `powershell -ExecutionPolicy Bypass -File .\\watch-log.ps1 -OnlyMod${STAGE.type === 'Probe' ? ' -Probe' : ''}`;
+const casesEl = document.getElementById('cases');
+casesEl.innerHTML = CASES.map(c => {
+  const box = (kind, list) => list.map((s, n) => `<li><input type="checkbox" id="${c.id}-${kind}${n}" data-c="${c.id}" data-k="${kind}${n}"><label for="${c.id}-${kind}${n}">${rich(s)}</label></li>`).join('');
+  return `<article class="case" id="${c.id}"><div class="head"><span class="id">${c.id}</span><h2>${esc(c.t)}</h2><span class="st" id="st-${c.id}" role="img"></span>
+  <button type="button" class="fold" data-fold="${c.id}" aria-expanded="true" aria-label="Collapse ${c.id}"><span>▾</span></button></div>
+  <div class="body"><div class="col"><h3>Steps</h3><ul class="chk">${box('s', c.steps)}</ul></div><div class="col"><h3>Pass if</h3><ul class="chk">${box('p', c.pass)}</ul></div></div>
+  ${c.dmg ? `<div class="dmg"><h3>Damage</h3>${c.dmg.map(k => lineHtml(k, true)).join('')}</div>` : ''}
+  <div class="foot">${['pass','confirm','fail'].map(r => `<button class="b-${r}" data-c="${c.id}" data-r="${r}" aria-pressed="false">${LABEL[r]}</button>`).join('')}
+  <textarea class="note" rows="1" data-c="${c.id}" placeholder="Notes (what you saw, numbers)"></textarea></div></article>`;
+}).join('');
+
+for (const f of FIGURES) document.getElementById(f.before).insertAdjacentHTML('beforebegin', `<figure class="case" style="padding:16px;margin:0 0 16px"><h2 class="sec" style="margin-top:0">${esc(f.title)}</h2><img src="${esc(f.src)}" alt="${esc(f.alt)}" style="max-width:100%;height:auto;display:block">${f.caption ? `<figcaption class="small">${esc(f.caption)}</figcaption>` : ''}</figure>`);
+
+// A round without damage lines drops the Damage sheet section by itself.
+if (!SHEET.length) document.getElementById('damage').remove();
+else document.getElementById('sheet').innerHTML = SHEET.map(([k]) => lineHtml(k, false)).join('');
+
+// [class, text] notes under a line: Z as % of the x1 reference, and match with its own reference.
+function compare(k) {
+  const out = [], v = row(k)[3], z1 = z(REF[1]), zk = z(k);
+  if (isNaN(zk)) return out;
+  if (k !== REF[1] && z1 > 0) out.push(['', `${Math.round(zk / z1 * 100)}% of x1 reference`]);
+  if (!isRef(k)) {
+    const zr = z(REF[v]);
+    if (!isNaN(zr)) out.push(zk === zr ? ['ok', `✓ matches ${sc(v)} reference`] : ['bad', `✗ differs from ${sc(v)} reference (${zr})`]);
+  }
+  return out;
+}
+
+function fill() {
+  for (const [k] of SHEET) for (const f of F) {
+    for (const p of ['d', 's']) { const el = document.getElementById(`${p}-${k}-${f}`); if (el && el !== document.activeElement) el.value = val(k, f); }
+  }
+}
+
+function paint() {
+  let n = {pass:0, confirm:0, fail:0};
+  document.getElementById('strip').innerHTML = CASES.map(c => {
+    const s = st(c.id).status; if (s) n[s]++;
+    return `<a href="#${c.id}" class="${s}" title="${c.id} ${esc(c.t)}${s ? ': ' + LABEL[s] : ''}">${esc(c.id.replace(/^.*-/, ""))}</a>`;
+  }).join('');
+  const left = CASES.length - n.pass - n.confirm - n.fail;
+  document.getElementById('count').textContent = `${n.pass} pass, ${n.confirm} to confirm, ${n.fail} not pass, ${left} to run`;
+  for (const c of CASES) {
+    const s = st(c.id), el = document.getElementById(c.id);
+    el.className = 'case ' + s.status + (S.fold[c.id] ? ' collapsed' : '');
+    const icon = document.getElementById('st-' + c.id);
+    icon.className = 'st ' + s.status; icon.textContent = ICON[s.status];
+    icon.title = s.status ? LABEL[s.status] : 'Untested'; icon.setAttribute('aria-label', icon.title);
+    const fb = el.querySelector('button.fold');
+    fb.setAttribute('aria-expanded', String(!S.fold[c.id])); fb.setAttribute('aria-label', `${S.fold[c.id] ? 'Expand' : 'Collapse'} ${c.id}`);
+    for (const b of el.querySelectorAll('button[data-r]')) b.setAttribute('aria-pressed', String(b.dataset.r === s.status));
+  }
+  for (const [k] of SHEET) {
+    const html = compare(k).map(([c, t]) => `<span class="${c}">${esc(t)}</span>`).join('');
+    for (const p of ['dp-', 'sp-']) { const el = document.getElementById(p + k); if (el) el.innerHTML = html; }
+  }
+}
+
+for (const c of CASES) {
+  const s = st(c.id);
+  for (const cb of document.querySelectorAll(`input[data-c="${c.id}"]`)) cb.checked = !!s.ticks[cb.dataset.k];
+  document.querySelector(`textarea[data-c="${c.id}"]`).value = s.note || '';
+}
+fill();
+
+casesEl.addEventListener('change', e => { const t = e.target; if (t.dataset.k) { st(t.dataset.c).ticks[t.dataset.k] = t.checked; save(); } });
+casesEl.addEventListener('input', e => {
+  const t = e.target;
+  if (t.tagName === 'TEXTAREA') { st(t.dataset.c).note = t.value; save(); }
+  else if (t.dataset.f) { (S.sheet[t.dataset.d] = S.sheet[t.dataset.d] || {})[t.dataset.f] = t.value.trim(); save(); fill(); paint(); }
+});
+casesEl.addEventListener('click', e => {
+  const f = e.target.closest('button[data-fold]');
+  if (f) { S.fold[f.dataset.fold] = !S.fold[f.dataset.fold]; save(); paint(); return; }
+  const same = e.target.closest('button[data-same]');
+  if (same) {
+    const k = same.dataset.same, r = REF[row(k)[3]];
+    if (F.every(x => val(r, x) === '')) { same.textContent = 'Reference is empty'; setTimeout(() => { same.textContent = same.dataset.label; }, 1800); return; }
+    S.sheet[k] = Object.assign({}, S.sheet[r]); save(); fill(); paint(); return;
+  }
+  const b = e.target.closest('button[data-r]'); if (!b) return;
+  const s = st(b.dataset.c); s.status = s.status === b.dataset.r ? '' : b.dataset.r; save(); paint();
+});
+
+const cell = t => String(t).replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim();
+// Overall verdict: any Not pass fails the round; any To confirm or case not run leaves it to confirm.
+function verdict() {
+  const all = CASES.map(c => st(c.id).status);
+  if (all.includes('fail')) return 'Not passed';
+  if (all.every(x => x === 'pass')) return 'Passed';
+  return 'To confirm';
+}
+// The results as a Markdown file in the results template v1 shape. Evidence is filled in later, from the log.
+function summary() {
+  const L = [`# Results: stage ${STAGE.id}, run ${RUN}`, '', `**Tested:** ${TESTED}`, '', `**Looking for:** ${LOOKING}`, '',
+    '## Round setup', '',
+    '| | |', '| :--- | :--- |', `| **Stage** | ${STAGE.id} · ${cell(STAGE.name)} |`, `| **Build tag** | \`${BUILD}\` |`, `| **Date** | ${cell(val0('Date'))} |`];
+  for (const k of Object.keys(SETUP)) L.push(`| **${k}** | ${[cell(val0(k)), TOGGLE.includes(k) ? (togOn(k) ? 'enabled' : 'disabled') : ''].filter(Boolean).join(', ') || 'none'} |`);
+  L.push('', '## Save context', '', ...ctxMd(), '', '## Cases', '',
+    '| Case | Verdict | Evidence (log lines) | Notes |', '| :--- | :--- | :--- | :--- |');
+  for (const c of CASES) {
+    const s = st(c.id);
+    const open = c.pass.filter((_, n) => !s.ticks['p' + n]).map(plain);
+    const notes = [];
+    if (s.note && s.note.trim()) notes.push(s.note.trim());
+    if (s.status && open.length) notes.push(`Not ticked: ${open.join('; ')}`);
+    L.push(`| ${c.id} | ${s.status ? LABEL[s.status] : 'Not run'} | | ${cell(notes.join('. '))} |`);
+  }
+  if (SHEET.length) {
+    L.push('', '## Damage', '', '| Case | Line | Scale | Damage | Compared |', '| :--- | :--- | :--- | :--- | :--- |');
+    for (const [k, id, t, v] of SHEET) {
+      const notes = compare(k).map(([, x]) => x.replace(/^[✓✗] /, ''));
+      L.push(`| ${id} | ${cell(t)} | ${sc(v)}${isRef(k) ? ' reference' : ''} | ${line(k) ? '`' + line(k) + '`' : 'not written'} | ${cell(notes.join(', '))} |`);
+    }
+  }
+  L.push('', '## Round verdict', '', `**${verdict()}.**`);
+  if (S.note && S.note.trim()) L.push('', `Round notes: ${S.note.trim().replace(/\s*\n\s*/g, ' ')}`);
+  L.push('', '## Hypotheses', '', 'None yet.', '');
+  return L.join('\n');
+}
+
+const out = document.getElementById('out');
+document.getElementById('copy').addEventListener('click', async e => {
+  const text = summary(); out.hidden = false; out.textContent = text;
+  try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied'; }
+  catch (err) { e.target.textContent = 'Select the text below'; const r = document.createRange(); r.selectNodeContents(out); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  setTimeout(() => { e.target.textContent = 'Copy results'; }, 2500);
+});
+
+// Round setup (confirmed or corrected by the tester) and save context.
+const setupEl = document.getElementById('setup');
+const SKEYS = ['Date', ...Object.keys(SETUP)];
+// Save type holds a sentence: it spans the rest of its row and wraps on two lines, so it reads in full.
+setupEl.innerHTML = SKEYS.map((k, n) => k === 'Save type'
+  ? `<div class="wide"><label for="su${n}">${esc(k)}</label><textarea id="su${n}" data-s="${esc(k)}" rows="2" autocomplete="off"></textarea></div>`
+  : TOGGLE.includes(k)
+  ? `<div><label for="su${n}">${esc(k)}</label><div class="togw"><input id="su${n}" data-s="${esc(k)}" autocomplete="off"><button type="button" class="tog" data-t="${esc(k)}"></button></div></div>`
+  : `<div><label for="su${n}">${esc(k)}</label><input id="su${n}" data-s="${esc(k)}" autocomplete="off"></div>`).join('');
+// Enabled / disabled toggle glued to the end of a setup field: green with a white check = enabled, red with a white cross = disabled.
+function paintTog() {
+  for (const b of setupEl.querySelectorAll('.tog')) { const on = togOn(b.dataset.t);
+    b.setAttribute('aria-pressed', on); b.textContent = on ? '✓' : '✕'; b.setAttribute('aria-label', `${b.dataset.t} ${on ? 'enabled' : 'disabled'}`); b.title = on ? 'Enabled: click to set disabled' : 'Disabled: click to set enabled'; }
+}
+setupEl.addEventListener('click', e => { const b = e.target.closest('.tog'); if (!b) return; (S.setup = S.setup || {})[b.dataset.t + ':on'] = !togOn(b.dataset.t); save(); paintTog(); });
+const rnameEl = document.getElementById('rname');
+function fillSetup() {
+  for (const i of setupEl.querySelectorAll('input, textarea')) i.value = val0(i.dataset.s);
+  paintTog();
+  document.getElementById('sc-asrun').innerHTML = '<option value=""></option>' + Array.from({length: RUN - 1}, (_, i) => `<option>${i + 1}</option>`).join('');
+  for (const el of document.querySelectorAll('[data-sc]')) { const v = (S.sc || {})[el.dataset.sc]; if (el.type === 'checkbox') el.checked = v === true; else el.value = v === undefined ? '' : v; }
+  // Run 1 has no earlier run to point at.
+  document.getElementById('sc-as').disabled = RUN < 2;
+  asState();
+  rnameEl.textContent = resultsName();
+}
+setupEl.addEventListener('input', e => { const i = e.target; (S.setup = S.setup || {})[i.dataset.s] = i.value; save(); rnameEl.textContent = resultsName(); });
+// "As in run": unchecked = the run list is greyed, empty and read-only; checked = pick the reference run.
+function asState() {
+  const on = document.getElementById('sc-as').checked, sel = document.getElementById('sc-asrun');
+  sel.disabled = !on;
+  if (!on) { sel.value = ''; if (S.sc) S.sc.asrun = ''; }
+}
+const scSave = e => { const el = e.target; if (!el.dataset.sc) return; (S.sc = S.sc || {})[el.dataset.sc] = el.type === 'checkbox' ? el.checked : el.value; if (el.id === 'sc-as') asState(); save(); };
+document.getElementById('sctx').addEventListener('input', scSave);
+document.getElementById('sctx').addEventListener('change', scSave);
+// Save context as the results template v1 table; a field left empty is written "not given".
+function ctxMd() {
+  const c = S.sc || {}, g = v => (v === undefined || v === '') ? 'not given' : cell(v);
+  const as = c.as && c.asrun ? [`As in run ${c.asrun}.`, ''] : [];
+  const fields = ['slot', 'temp', 'ng', 'bell', 'w1', 'w2'].some(k => c[k] !== undefined && c[k] !== '' && c[k] !== false);
+  if (!fields) return as.length ? [as[0]] : ['None given.'];
+  return [...as, '| | Save 1 |', '| :--- | :--- |', `| **Name / slot** | ${g(c.slot)} |`, `| **Tempering** | ${c.temp ? 'tempered' : 'untempered'} |`,
+    `| **NG+ level** | ${g(c.ng)} |`, `| **Bell point** | ${g(c.bell)} |`, `| **Weapons equipped** | Slot 1: ${g(c.w1)} · Slot 2: ${g(c.w2)} |`];
+}
+fillSetup();
+
+// Round notes and watch-log output (kept with the rest of the round).
+const rnote = document.getElementById('rnote'), wlog = document.getElementById('wlog'), wsize = document.getElementById('wsize');
+document.getElementById('fname').textContent = LOGNAME;
+const showSize = () => { const n = bytes(wlog.value); wsize.textContent = n ? `(${n < 1024 ? n + ' B' : (n / 1024).toFixed(1) + ' KB'})` : '(empty: no file is sent)'; };
+rnote.value = S.note || ''; wlog.value = S.log || ''; showSize();
+rnote.addEventListener('input', () => { S.note = rnote.value; save(); });
+wlog.addEventListener('input', () => { S.log = wlog.value; save(); showSize(); });
+document.getElementById('copylog').addEventListener('click', async e => {
+  const b = e.target;
+  if (!wlog.value.trim()) { b.textContent = 'Nothing pasted'; }
+  else {
+    try { await navigator.clipboard.writeText(`${LOGNAME}\n${wlog.value}`); b.textContent = 'Copied'; }
+    catch (err) { wlog.focus(); wlog.select(); b.textContent = 'Press Ctrl+C'; }
+  }
+  setTimeout(() => { b.textContent = 'Copy log'; }, 2500);
+});
+
+// Uploads a text file through the assets capability; resolves its id, or throws.
+let assetsNs = null;
+async function upload(text) {
+  if (!assetsNs) throw {code: 'no_assets'};
+  const r = await assetsNs.upload(new Blob([text], {type: 'text/plain'}), {type: 'text/plain'});
+  return r.id;
+}
+
+// Send to Claude: posts the summary as a comment that Claude answers in the thread.
+const sendBtn = document.getElementById('send'), sendSt = document.getElementById('sendst');
+let comments = null;
+const why = {writers_only:'only the page owner can send', no_session:'no Claude session is listening right now', off:'not offered here'};
+async function checkSend() {
+  if (!comments) return;
+  let can = 'off';
+  try { can = await comments.canSendToClaude(); } catch (e) {}
+  sendBtn.disabled = can !== 'available';
+  sendSt.textContent = can === 'available' ? 'Ready to send.' : `Sending is not available (${why[can] || 'unavailable'}). Use Copy results.`;
+}
+if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('comments').then(c => {
+    comments = c;
+    if (!c) { sendSt.textContent = 'Sending is not available in this view. Use Copy results.'; return; }
+    checkSend();
+  }).catch(() => { sendSt.textContent = 'Sending is not available in this view. Use Copy results.'; });
+  window.claude.use('assets').then(a => { assetsNs = a; }).catch(() => {});
+} else sendSt.textContent = 'Sending works only on the published page. Use Copy results.';
+sendBtn.addEventListener('click', async () => {
+  if (!comments) return;
+  sendBtn.disabled = true; sendSt.textContent = 'Sending...';
+  const anchor = await comments.anchorFor(document.getElementById('send')).catch(() => null);
+  let text = summary();
+  const extra = [];
+  // The log goes up as a file; the comment names it. Results too long for a comment go up as a file too.
+  if (wlog.value.trim()) {
+    try { extra.push(`UE4SS log file: ${LOGNAME} (asset ${await upload(wlog.value)})`); }
+    catch (e) { extra.push(`UE4SS log file: ${LOGNAME} NOT attached (${(e && e.code) || 'error'}); I will paste it with Copy log`); }
+  }
+  if (bytes(text + '\n' + extra.join('\n')) > MAXC) {
+    const name = resultsName();
+    try { const id = await upload(text); text = `${TITLE}\nThe results are in the file ${name} (asset ${id}): too long for a comment.`; }
+    catch (e) { while (bytes(text + '\n' + extra.join('\n')) > MAXC - 40) text = text.slice(0, -200); text += '\n[cut: too long, use Copy results]'; }
+  }
+  text = [text, ...extra].join('\n');
+  out.hidden = false; out.textContent = text;
+  try {
+    if (!anchor) throw {code: 'unavailable'};
+    await comments.sendToClaude({anchor, text});
+    sendSt.textContent = 'Sent. Claude will answer in the thread.';
+  } catch (e) {
+    const code = e && e.code;
+    sendSt.textContent = code === 'consent_required' ? 'Not sent: allow the page to comment for you, then press Send again.'
+      : `Not sent (${code || 'error'}). Use Copy results.`;
+  }
+  setTimeout(checkSend, 4000);
+});
+
+document.getElementById('next').addEventListener('click', () => {
+  const c = CASES.find(x => !st(x.id).status) || CASES[CASES.length - 1];
+  if (S.fold[c.id]) { S.fold[c.id] = false; save(); paint(); }
+  document.getElementById(c.id).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+});
+const dlg = document.getElementById('dlg');
+document.getElementById('reset').addEventListener('click', () => dlg.classList.add('open'));
+document.getElementById('no').addEventListener('click', () => dlg.classList.remove('open'));
+document.getElementById('yes').addEventListener('click', () => {
+  S = {cases:{}, sheet:{}, fold:{}, setup:{}}; save();
+  for (const i of document.querySelectorAll('input')) { if (i.type === 'checkbox') i.checked = false; else i.value = ''; }
+  for (const t of document.querySelectorAll('textarea')) t.value = '';
+  fillSetup(); showSize(); out.hidden = true; dlg.classList.remove('open'); paint();
+});
+paint();
+}
+</script>
+</body>
+</html>

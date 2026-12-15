@@ -1,0 +1,24 @@
+{
+  "name": "mo-yuan-sanguine-test-skill",
+  "owner": {
+    "name": "iMean-iZac",
+    "url": "https://github.com/iMean-iZac"
+  },
+  "metadata": {
+    "description": "Test tools and a Claude skill for in-game test rounds of the Mo Yuan Sanguine UE4SS mod for Phantom Blade Zero.",
+    "version": "0.3.0"
+  },
+  "plugins": [
+    {
+      "name": "mys-test-round-page",
+      "description": "Build and publish the interactive in-game test page for a Mo Yuan Sanguine (UE4SS Lua mod) test round, then record the results.",
+      "version": "0.3.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "homepage": "https://github.com/iMean-iZac/mo-yuan-sanguine-test-skill",
+      "keywords": ["claude-skill", "phantom-blade-zero", "ue4ss", "test-checklist"],
+      "skills": ["./skills/mys-test-round-page"]
+    }
+  ]
+}
