@@ -5,6 +5,26 @@ All notable changes to these tools are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Each release on GitHub carries `mys-dev-tools-vX.Y.Z.zip` and its
 `SHA256SUMS`.
 
+## [0.4.0] - unreleased
+
+### Added
+
+- `watch-log.ps1 -Watch <domains>`: colours your mod's lines by the domain tag the mod writes after the
+  level (`[info] [damage] hit ...`). Watched feature domains get their own colour (weapons Blue,
+  tempering Magenta, moyuan DarkCyan, damage Green; others DarkGreen, then DarkMagenta); other feature
+  lines turn white; the common domains (load, menu, save, probe), `[warn]`, `[error]`, start and Bridge
+  lines keep their colours. A legend line lists the watched domains. Without `-Watch`, or on an
+  untagged build, nothing changes.
+- Test round page template: `WATCH` in the EDIT block; the Live log command adds `-Watch` and the
+  lexicon shows the colour of each watched domain.
+- Test round page template: `{c:...}` marks a command to copy. It shows in its own block, wraps between
+  words only, and has a copy button; the Live log command gets one too.
+
+### Changed
+
+- Start, `-Probe` save-load and `$ModRules` matching read the message after the domain tag, so they
+  work on tagged and untagged builds.
+
 ## [0.3.0] - 2026-12-19
 
 The first release, with everything from 0.1.0 and 0.2.0.

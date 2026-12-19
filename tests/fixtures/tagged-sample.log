@@ -1,0 +1,96 @@
+[2026-12-19 17:20:24.6935023] Starting Lua mod 'Keybinds'
+[2026-12-19 17:20:24.6949914] Starting mods (from enabled.txt (<GAME>\platform\steam\ue4ss\Mods), no defined load order)...
+[2026-12-19 17:20:24.6956392] Mod 'MoYuanSanguine' has enabled.txt, starting mod.
+[2026-12-19 17:20:24.7036922] [Lua] [MoYuanSanguine] [info] [load] start 1.0.0+stage-2.1.3.r3 · UE4SS 4.0.0 · Lua 5.4 · state b025
+[2026-12-19 17:20:24.7039849] [Lua] [MoYuanSanguine] [info] [load] paths mods folder ../../../platform/steam/ue4ss/Mods/ ok, Mods/ missing
+[2026-12-19 17:20:24.7045192] [Lua] [MoYuanSanguine] [info] [load] config.json created with defaults · ../../../platform/steam/ue4ss/Mods/MoYuanSanguine/MoYuanSanguine.config.json
+[2026-12-19 17:20:24.7049592] [Lua] [MoYuanSanguine] [info] [load] bridge folder found
+[2026-12-19 17:20:24.7051403] [Lua] [MoYuanSanguine] [info] [menu] probe keys Ctrl · F7 status, F8 damage, F9 series
+[2026-12-19 17:20:24.7066752] [RegisterHook] Registered native hook (5, 6) for Function /Script/Engine.PlayerController:ClientRestart
+[2026-12-19 17:20:24.7067207] [Lua] [MoYuanSanguine] [info] [load] hook ClientRestart registered
+[2026-12-19 17:20:24.7067813] [Lua] [MoYuanSanguine] [info] [load] events, tempering, probe keys and weapon info watch on · every 1000 ms
+[2026-12-19 17:20:24.7068050] [Lua] [MoYuanSanguine] [info] [load] hit log on · every 16 ms
+[2026-12-19 17:20:24.7069923] Mod 'PBZDamageLab' has enabled.txt, starting mod.
+[2026-12-19 17:20:24.7285659] [Lua] [PBZDamageLab] loaded v1.0.1; language fr -> en; engine 5.7.4-304629+d7d6573d27c0 (NOT verified, tested on CL 302256); keys: panel=F6 summon=F7
+[2026-12-19 17:20:24.7288505] Mod 'PBZModsMenuBridge' has enabled.txt, starting mod.
+[2026-12-19 17:20:24.7600968] [Lua] [PBZModsMenuBridge] indexed 2 mods with enabled.txt: MoYuanSanguine, PBZDamageLab
+[2026-12-19 17:20:24.7616337] [Lua] [PBZModsMenuBridge] 0.3.1: checks 8 mods for saved settings every 250 ms (game thread)
+[2026-12-19 17:20:24.7619563] Event loop start
+[2026-12-19 17:20:38.6971960] Unhooking FName constructor
+[2026-12-19 17:20:38.7223289] [Lua] [ConsoleEnabler] ConsoleKey[1]: Tilde
+[2026-12-19 17:20:38.7224415] [Lua] [ConsoleEnabler] ConsoleKey[2]: ²
+[2026-12-19 17:20:38.7224882] [Lua] [ConsoleEnabler] ConsoleKey[3]: F10
+[2026-12-19 17:20:38.7432220] [Lua] [MoYuanSanguine] [info] [menu] events ; Mods Menu events for MoYuanSanguine: numbers only grow, one per event. Changed=1797518087620 End=1 
+[2026-12-19 17:20:38.7435337] [Lua] [MoYuanSanguine] [info] [menu] config.json now · { "ProbePing": false, "ProbeKeys": "Ctrl" } 
+[2026-12-19 17:20:38.7864319] [Lua] [MoYuanSanguine] [info] [damage] weapon info fields · from guessed names · 13
+[2026-12-19 17:20:38.8941258] [HashTables] Detected pointer hash: Murmur64
+[2026-12-19 17:20:38.9224591] [HashTables] Get at 0x141674bc0, tables at 0x14de22e10, package maps present
+[2026-12-19 17:21:07.1659811] [Lua] [CheatManagerEnabler] Constructed CheatManager [0x296362CC0]
+[2026-12-19 17:21:07.1660784] [Lua] [CheatManagerEnabler] Enabled CheatManager
+[2026-12-19 17:21:07.1661596] [Lua] [MoYuanSanguine] [debug] [save] hook ClientRestart · state b025
+[2026-12-19 17:21:07.1665025] Unregistering native pre-hook (3) for /Script/Engine.PlayerController:ClientRestart
+[2026-12-19 17:21:07.1665427] Unregistering native post-hook (4) for /Script/Engine.PlayerController:ClientRestart
+[2026-12-19 17:21:15.2971609] [Lua] [MoYuanSanguine] [info] [save] values game instance · 19 (1/1) ElapsedTime=0.0, MaxRTPCTime=2.0, CanFadeInSound=false, DifficultMode=2, NvRtxOption=game=nvrtx, StartGameType=1, bIsFirstLoad=false, TestFNameNumber=0, IsNormalProcess=true, bStartTestVersion=false, TutorialAIType=0, bStartTutorial=false, TempPackageVerSion=0, IsLoadingLevel=false, bShouldPlayTeleportSequence=false, bShouldSetPlayerFlying=false, bDisableInputOnBeginPlay=false, bFinishTeleportByPerformanceSystem=false, LastMemReportFileName=
+[2026-12-19 17:21:15.3008575] [Lua] [MoYuanSanguine] [debug] [probe] save class PBZSaveSubsystem not found
+[2026-12-19 17:21:15.3035947] [Lua] [MoYuanSanguine] [debug] [probe] save class PBZSaveGameSubsystem not found
+[2026-12-19 17:21:15.3059471] [Lua] [MoYuanSanguine] [debug] [probe] save class PBZGameSaveSubsystem not found
+[2026-12-19 17:21:15.3081619] [Lua] [MoYuanSanguine] [debug] [probe] save class PBZSaveGame not found
+[2026-12-19 17:21:15.3105314] [Lua] [MoYuanSanguine] [info] [weapons] loaded configs · 7 (1/2) /PBZCombatAsset/ActorData/Players/Hun/Weapon/HeiMoShang/Weapon_Hun_HeiMoShang.Weapon_Hun_HeiMoShang, /PBZCombatAsset/ActorData/Players/Hun/Weapon/Tang/Weapon_Hun_Tang_HorseCartCombat.Weapon_Hun_Tang_HorseCartCombat, /PBZCombatAsset/ActorData/Players/Hun/Weapon/Tang/Weapon_Hun_Tang.Weapon_Hun_Tang, /PBZCombatAsset/ActorData/Players/Hun/Weapon/WoodenSword/Weapon_Hun_WoodenSword.Weapon_Hun_WoodenSword, /PBZCombatAsset/ActorData/Mobs/035_HuaShan/WeaponData/Default/Weapon_HuaShan_Default_Blue.Weapon_HuaShan_Default_Blue, /PBZCombatAsset/ActorData/Mobs/035_HuaShan/WeaponData/Default/Weapon_HuaShan_Default_White.Weapon_HuaShan_Default_White, /PBZCombatAsset/ActorData/Mobs/036_SpearMan/WeaponData/We
+[2026-12-19 17:21:15.3106535] [Lua] [MoYuanSanguine] [info] [weapons] loaded configs · 7 (2/2) apon_SpearMan_Spear.Weapon_SpearMan_Spear
+[2026-12-19 17:21:15.3106966] [Lua] [MoYuanSanguine] [info] [weapons] loaded configs moyuan · 0 · none
+[2026-12-19 17:21:15.3115919] [Lua] [MoYuanSanguine] [info] [weapons] config Wooden · in memory · /PBZCombatAsset/ActorData/Players/Hun/Weapon/WoodenSword/Weapon_Hun_WoodenSword.Weapon_Hun_WoodenSword
+[2026-12-19 17:21:15.3116536] [Lua] [MoYuanSanguine] [info] [weapons] config Wooden arrays (1/1) Equip Effects=0, Owning Effects=0, Equip Abilities=36, Owning Abilities=0, Equip Passive Abilities=0, Owning Passive Abilities=0, Change Weapon Abilities=4, Ability Break Endure Levels=0, Linked Anim Layers=0, Display Data=1, Deflect Attach Sockets=1, ExecutionAnims=2, WeaponExecutionConditions=0, ExecutionConditions=0
+[2026-12-19 17:21:15.5230576] Asset loaded
+[2026-12-19 17:21:15.5244572] [Lua] [MoYuanSanguine] [info] [weapons] config PrlgS · loaded · /PBZCombatAsset/ActorData/Players/Hun/Weapon/HeiMoShang/Weapon_Hun_HeiMoShang_Prologue.Weapon_Hun_HeiMoShang_Prologue
+[2026-12-19 17:21:15.5246244] [Lua] [MoYuanSanguine] [info] [weapons] config PrlgS arrays (1/1) Equip Effects=0, Owning Effects=0, Equip Abilities=44, Owning Abilities=0, Equip Passive Abilities=1, Owning Passive Abilities=0, Change Weapon Abilities=4, Ability Break Endure Levels=0, Linked Anim Layers=0, Display Data=1, Deflect Attach Sockets=1, ExecutionAnims=3, WeaponExecutionConditions=0, ExecutionConditions=0
+[2026-12-19 17:21:15.5277228] [Lua] [MoYuanSanguine] [info] [weapons] config DSang · in memory · /PBZCombatAsset/ActorData/Players/Hun/Weapon/Tang/Weapon_Hun_Tang.Weapon_Hun_Tang
+[2026-12-19 17:21:15.5279388] [Lua] [MoYuanSanguine] [info] [weapons] config DSang arrays (1/1) Equip Effects=0, Owning Effects=0, Equip Abilities=42, Owning Abilities=0, Equip Passive Abilities=0, Owning Passive Abilities=0, Change Weapon Abilities=4, Ability Break Endure Levels=0, Linked Anim Layers=0, Display Data=1, Deflect Attach Sockets=1, ExecutionAnims=2, WeaponExecutionConditions=0, ExecutionConditions=0
+[2026-12-19 17:21:15.5291293] [Lua] [MoYuanSanguine] [info] [weapons] config IR · in memory · /PBZCombatAsset/ActorData/Players/Hun/Weapon/HeiMoShang/Weapon_Hun_HeiMoShang.Weapon_Hun_HeiMoShang
+[2026-12-19 17:21:15.5292321] [Lua] [MoYuanSanguine] [info] [weapons] config IR arrays (1/1) Equip Effects=0, Owning Effects=0, Equip Abilities=44, Owning Abilities=0, Equip Passive Abilities=1, Owning Passive Abilities=0, Change Weapon Abilities=4, Ability Break Endure Levels=0, Linked Anim Layers=0, Display Data=1, Deflect Attach Sockets=1, ExecutionAnims=3, WeaponExecutionConditions=0, ExecutionConditions=0
+[2026-12-19 17:21:15.6212591] Asset loaded
+[2026-12-19 17:21:15.6224835] [Lua] [MoYuanSanguine] [info] [weapons] config MoYuan · loaded · /PBZCombatAsset/ActorData/Mobs/067_MoTian/Weapon/Weapon_MoTian_Tang.Weapon_MoTian_Tang
+[2026-12-19 17:21:15.6225777] [Lua] [MoYuanSanguine] [info] [weapons] config MoYuan arrays (1/1) Equip Effects=0, Owning Effects=0, Equip Abilities=1, Owning Abilities=0, Equip Passive Abilities=0, Owning Passive Abilities=0, Change Weapon Abilities=0, Ability Break Endure Levels=0, Linked Anim Layers=0, Display Data=1, Deflect Attach Sockets=0, ExecutionAnims=0, WeaponExecutionConditions=0, ExecutionConditions=0
+[2026-12-19 17:21:15.6277199] [Lua] [MoYuanSanguine] [info] [save] values backpack · 14 (1/1) bShowPickItemWidget=false, BottomMedicineID=Hulu, TopMedicineID=None, MedicineExtraUsage=0, CurrentWeaponIndex=1, CurrentMainWeaponID=CiGuHunDun, CurrentShaqiWeaponIndex=0, bZlgwBareMode=false, CurrentUltimateCharge=0, MaxUltimateCharge=3, UltimateChargePercentage=0.0, CurrentMapLayer=0, CurrentMapID=None, bHasEquippedSnapshot=false
+[2026-12-19 17:21:15.6279888] [Lua] [MoYuanSanguine] [info] [save] main weapons · 2 · Tang, WoodenSwordHun
+[2026-12-19 17:21:15.6281770] [Lua] [MoYuanSanguine] [debug] [tempering] main weapon key=Tang ItemId=TrivialObject: 00000003B0AB7478 bAlreadySnapSoul=false
+[2026-12-19 17:21:15.6282261] [Lua] [MoYuanSanguine] [info] [tempering] tempering Tang bAlreadySnapSoul=false
+[2026-12-19 17:21:15.6283501] [Lua] [MoYuanSanguine] [debug] [tempering] main weapon key=WoodenSwordHun ItemId=TrivialObject: 00000003B0AB6FC8 bAlreadySnapSoul=false
+[2026-12-19 17:21:15.6284538] [Lua] [MoYuanSanguine] [debug] [tempering] main weapon key=CiGuHunDun ItemId=TrivialObject: 00000003B0AB7658 bAlreadySnapSoul=false
+[2026-12-19 17:21:15.6299923] [Lua] [MoYuanSanguine] [debug] [tempering] main weapon key=Double ItemId=TrivialObject: 00000003B0AB6A28 bAlreadySnapSoul=false
+[2026-12-19 17:21:15.6301514] [Lua] [MoYuanSanguine] [debug] [tempering] main weapon key=IronBlade ItemId=TrivialObject: 00000003B0AB71A8 bAlreadySnapSoul=false
+[2026-12-19 17:21:15.6302572] [Lua] [MoYuanSanguine] [debug] [tempering] main weapon key=Long ItemId=TrivialObject: 00000003B0AB6ED8 bAlreadySnapSoul=false
+[2026-12-19 17:21:15.6302980] [Lua] [MoYuanSanguine] [info] [save] save-context #1 · state b025 · map PBZ_Xigu_WP · equipped CiGuHunDun · DSang tempered no · NG+ unknown (see values)
+[2026-12-19 17:21:15.6310831] [Lua] [MoYuanSanguine] [info] [menu] events ; Mods Menu events for MoYuanSanguine: numbers only grow, one per event. Changed=1797518087620 End=1 
+[2026-12-19 17:21:15.6313300] [Lua] [MoYuanSanguine] [info] [menu] config.json now · { "ProbePing": false, "ProbeKeys": "Ctrl" } 
+[2026-12-19 17:21:15.6366491] [Lua] [MoYuanSanguine] [info] [damage] damage config Wooden · in memory · /PBZCombatAsset/ActorData/Players/Hun/Weapon/WoodenSword/Weapon_Hun_WoodenSword
+[2026-12-19 17:21:15.6367963] [Lua] [MoYuanSanguine] [info] [damage] damage config Wooden · QualityMultiplier=1.0, ShachiQualityMultiplier=1.0 · maps Trails=?, Sounds=?, Weapon Attack Multipliers=?, Weapon Attack Multipliers Normalized=?, Attack Type Mapping=?, Deflect Attack Types=?, Deflect Materials=?, Weapon Combos=?
+[2026-12-19 17:21:15.6397985] [Lua] [MoYuanSanguine] [info] [damage] damage power Wooden · Power=1.0 (shachi ShachiPower=1.0) · returned nil
+[2026-12-19 17:21:15.6419855] [Lua] [MoYuanSanguine] [info] [damage] damage config PrlgS · in memory · /PBZCombatAsset/ActorData/Players/Hun/Weapon/HeiMoShang/Weapon_Hun_HeiMoShang_Prologue
+[2026-12-19 17:21:15.6421050] [Lua] [MoYuanSanguine] [info] [damage] damage config PrlgS · QualityMultiplier=1.0, ShachiQualityMultiplier=1.0 · maps Trails=?, Sounds=?, Weapon Attack Multipliers=?, Weapon Attack Multipliers Normalized=?, Attack Type Mapping=?, Deflect Attack Types=?, Deflect Materials=?, Weapon Combos=?
+[2026-12-19 17:21:15.6449423] [Lua] [MoYuanSanguine] [info] [damage] damage power PrlgS · Power=1.0 (shachi ShachiPower=1.0) · returned nil
+[2026-12-19 17:21:15.6488345] [Lua] [MoYuanSanguine] [info] [damage] damage config DSang · in memory · /PBZCombatAsset/ActorData/Players/Hun/Weapon/Tang/Weapon_Hun_Tang
+[2026-12-19 17:21:15.6490084] [Lua] [MoYuanSanguine] [info] [damage] damage config DSang · QualityMultiplier=1.0, ShachiQualityMultiplier=1.0 · maps Trails=?, Sounds=?, Weapon Attack Multipliers=?, Weapon Attack Multipliers Normalized=?, Attack Type Mapping=?, Deflect Attack Types=?, Deflect Materials=?, Weapon Combos=?
+[2026-12-19 17:21:15.6754305] [Lua] [MoYuanSanguine] [info] [moyuan] character seen BP_Renewal_Hun_C
+[2026-12-19 17:21:17.6818435] [Lua] [MoYuanSanguine] [info] [moyuan] character seen BP_Monster_SpearMan_Spear_NpcHelper_XiGu_03_C
+[2026-12-19 17:21:19.6971368] [Lua] [MoYuanSanguine] [info] [moyuan] character seen BP_Monster_HuaShan_Normal_Blue_C
+[2026-12-19 17:32:52.8202365] Asset loaded
+[2026-12-19 17:32:52.8212315] Asset loaded
+[2026-12-19 17:32:52.8219006] [Lua] [MoYuanSanguine] [debug] [damage] dummy health back 9714 -> 1e+04
+[2026-12-19 17:32:58.4764831] [Lua] [MoYuanSanguine] [info] [probe] probe key F9 · modifier seen AltGr
+[2026-12-19 17:32:58.4920041] [Lua] [MoYuanSanguine] [info] [damage] series start #2 · Tang · dummy health 1e+04
+[2026-12-19 17:32:59.0018531] [Lua] [MoYuanSanguine] [info] [damage] hit 80 · health 9920 · player montage AM_Hun_Tang_A · series #2 hit 1 +0.51s
+[2026-12-19 17:32:59.5316806] [Lua] [MoYuanSanguine] [info] [damage] hit 20 · health 9900 · player montage AM_Hun_Tang_AA · series #2 hit 2 +1.04s
+[2026-12-19 17:32:59.6919452] [Lua] [MoYuanSanguine] [info] [damage] hit 80 · health 9820 · player montage AM_Hun_Tang_AA · series #2 hit 3 +1.20s
+[2026-12-19 17:33:00.1497064] [Lua] [MoYuanSanguine] [info] [damage] hit 40 · health 9780 · player montage AM_Hun_Tang_AAA · series #2 hit 4 +1.65s
+[2026-12-19 17:33:00.5452791] [Lua] [MoYuanSanguine] [info] [damage] hit 60 · health 9720 · player montage AM_Hun_Tang_AAA · series #2 hit 5 +2.05s
+[2026-12-19 17:35:03.8239286] [Lua] [MoYuanSanguine] [info] [probe] probe key F7 · modifier seen AltGr
+[2026-12-19 17:35:03.8384960] [Lua] [MoYuanSanguine] [info] [probe] probe now · state b025
+[2026-12-19 17:35:03.8412630] [Lua] [MoYuanSanguine] [info] [save] values game instance · 19 (1/1) ElapsedTime=0.0, MaxRTPCTime=2.0, CanFadeInSound=false, DifficultMode=2, NvRtxOption=game=nvrtx, StartGameType=1, bIsFirstLoad=false, TestFNameNumber=0, IsNormalProcess=true, bStartTestVersion=false, TutorialAIType=0, bStartTutorial=false, TempPackageVerSion=0, IsLoadingLevel=false, bShouldPlayTeleportSequence=false, bShouldSetPlayerFlying=false, bDisableInputOnBeginPlay=false, bFinishTeleportByPerformanceSystem=false, LastMemReportFileName=
+[2026-12-19 17:35:03.8429831] [Lua] [MoYuanSanguine] [debug] [probe] save class PBZSaveSubsystem not found
+[2026-12-19 17:35:03.8438616] [Lua] [MoYuanSanguine] [debug] [probe] save class PBZSaveGameSubsystem not found
+[2026-12-19 17:35:03.8443100] [Lua] [MoYuanSanguine] [debug] [probe] save class PBZGameSaveSubsystem not found
+[2026-12-19 17:35:03.8446969] [Lua] [MoYuanSanguine] [debug] [probe] save class PBZSaveGame not found
+[2026-12-19 17:35:03.8452621] [Lua] [MoYuanSanguine] [info] [weapons] loaded configs · 6 (1/1) /PBZCombatAsset/ActorData/Players/Hun/Weapon/HeiMoShang/Weapon_Hun_HeiMoShang.Weapon_Hun_HeiMoShang, /PBZCombatAsset/ActorData/Players/Hun/Weapon/Tang/Weapon_Hun_Tang_HorseCartCombat.Weapon_Hun_Tang_HorseCartCombat, /PBZCombatAsset/ActorData/Players/Hun/Weapon/Tang/Weapon_Hun_Tang.Weapon_Hun_Tang, /PBZCombatAsset/ActorData/Players/Hun/Weapon/WoodenSword/Weapon_Hun_WoodenSword.Weapon_Hun_WoodenSword, /PBZCombatAsset/ActorData/Mobs/006_GoldMaskMan/Weapon/Weapon_GoldMaskMan.Weapon_GoldMaskMan, /PBZCombatAsset/ActorData/Mobs/011_IronMaskMan/Weapon/Weapon_IronMaskMan.Weapon_IronMaskMan
+[2026-12-19 17:35:03.8452917] [Lua] [MoYuanSanguine] [info] [weapons] loaded configs moyuan · 0 · none
+[2026-12-19 17:35:03.8458896] [Lua] [MoYuanSanguine] [info] [weapons] config Wooden · in memory · /PBZCombatAsset/ActorData/Players/Hun/Weapon/WoodenSword/Weapon_Hun_WoodenSword.Weapon_Hun_WoodenSword
+[2026-12-19 17:35:03.8459322] [Lua] [MoYuanSanguine] [info] [weapons] config Wooden arrays (1/1) Equip Effects=0, Owning Effects=0, Equip Abilities=36, Owning Abilities=0, Equip Passive Abilities=0, Owning Passive Abilities=0, Change Weapon Abilities=4, Ability Break Endure Levels=0, Linked Anim Layers=0, Display Data=1, Deflect Attach Sockets=1, ExecutionAnims=2, WeaponExecutionConditions=0, ExecutionConditions=0

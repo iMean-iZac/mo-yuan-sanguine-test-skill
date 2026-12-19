@@ -149,3 +149,68 @@ Describe 'Version' {
         $WatchLogVersion | Should -Be $json.plugins[0].version
     }
 }
+
+Describe 'Domain tags and -Watch' {
+    # Lines from the stage 2.1.3 run 3 UE4SS.log with the domain tags added as the mod writes them
+    # from 2.2.1d on ("[info] [damage] hit ..."), install path replaced by <GAME>.
+    BeforeAll {
+        $script:Tagged = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'fixtures' 'tagged-sample.log') -Encoding UTF8
+        function script:FindT([string]$text) { $script:Tagged | Where-Object { $_.Contains($text) } | Select-Object -First 1 }
+    }
+    It 'reads the domain tag after the level' {
+        Get-DomainTag (FindT '[damage] hit ') | Should -Be 'damage'
+        Get-DomainTag (FindT '[load] start ') | Should -Be 'load'
+        Get-DomainTag (FindT '[tempering] main weapon key=') | Should -Be 'tempering'
+    }
+    It 'an untagged line or an engine line has no tag' {
+        Get-DomainTag (Find 'probe now') | Should -Be ''
+        Get-DomainTag ($Tagged | Where-Object { $_ -notmatch '\[Lua\]' } | Select-Object -First 1) | Should -Be ''
+    }
+    It 'splits "damage,tempering" given as one string, lower-cases and drops repeats' {
+        Get-WatchList @('Damage,tempering') | Should -Be @('damage', 'tempering')
+        Get-WatchList @('damage', 'DAMAGE; weapons') | Should -Be @('damage', 'weapons')
+        @(Get-WatchList @()).Count | Should -Be 0
+    }
+    It 'the tagged start line is still the white on dark blue start line' {
+        $line = FindT '[load] start '
+        Get-LineKind $line $Mod | Should -Be 'start'
+        Get-LineColor 'start' $line | Should -Be @('White', 'DarkBlue')
+    }
+    It 'the tagged hook ClientRestart line still marks a save load, the registered one does not' {
+        Test-SaveLoad (FindT '[save] hook ClientRestart') $Mod | Should -BeTrue
+        Test-SaveLoad (FindT '[load] hook ClientRestart registered') $Mod | Should -BeFalse
+    }
+    It 'without -Watch a tagged line keeps the colour it has today' {
+        Get-LineColor 'info' (FindT '[damage] hit ') | Should -Be @('Cyan', $null)
+        Get-LineColor 'debug' (FindT '[tempering] main weapon key=') | Should -Be @('Gray', $null)
+    }
+    It 'with -Watch damage: damage lines green, other feature lines white' {
+        $w = @('damage')
+        (Get-LineColor 'info' (FindT '[damage] hit ') $ModRules $w)[0] | Should -Be 'Green'
+        (Get-LineColor 'info' (FindT '[weapons] config ') $ModRules $w)[0] | Should -Be 'White'
+        (Get-LineColor 'debug' (FindT '[tempering] main weapon key=') $ModRules $w)[0] | Should -Be 'White'
+        (Get-LineColor 'info' (FindT '[moyuan] character seen') $ModRules $w)[0] | Should -Be 'White'
+    }
+    It 'with -Watch: common domains keep their colour, [warn] and [error] keep theirs' {
+        $w = @('damage')
+        (Get-LineColor 'info' (FindT '[menu] events ;') $ModRules $w)[0] | Should -Be 'Cyan'
+        (Get-LineColor 'debug' (FindT '[probe] save class') $ModRules $w)[0] | Should -Be 'Gray'
+        (Get-LineColor 'warn' '[2026-12-19 17:00:00.0000000] [Lua] [MoYuanSanguine] [warn] [weapons] config X missing' $ModRules $w)[0] | Should -Be 'Yellow'
+        (Get-LineColor 'error' '[2026-12-19 17:00:00.0000000] [Lua] [MoYuanSanguine] [error] [damage] hit failed' $ModRules $w)[0] | Should -Be 'Red'
+    }
+    It 'each feature domain has its own colour when watched' {
+        $w = @('weapons', 'tempering', 'moyuan', 'damage')
+        (Get-LineColor 'info' (FindT '[weapons] config ') $ModRules $w)[0] | Should -Be 'Blue'
+        (Get-LineColor 'info' (FindT '[tempering] tempering ') $ModRules $w)[0] | Should -Be 'Magenta'
+        (Get-LineColor 'info' (FindT '[moyuan] character seen') $ModRules $w)[0] | Should -Be 'DarkCyan'
+        (Get-LineColor 'info' (FindT '[damage] hit ') $ModRules $w)[0] | Should -Be 'Green'
+    }
+    It 'a watched domain not in the table takes a spare colour, the next one the second' {
+        Get-WatchColor 'sounds' @('damage', 'sounds', 'art') | Should -Be 'DarkGreen'
+        Get-WatchColor 'art' @('damage', 'sounds', 'art') | Should -Be 'DarkMagenta'
+        Get-WatchColor 'sounds' @('damage') | Should -Be 'White'
+    }
+    It 'with -Watch, an untagged mod line keeps the colour it has today' {
+        (Get-LineColor 'info' (Find 'probe now') $ModRules @('damage'))[0] | Should -Be 'Cyan'
+    }
+}

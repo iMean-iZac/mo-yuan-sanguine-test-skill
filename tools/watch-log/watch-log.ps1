@@ -29,6 +29,10 @@
       dark gray              everything else: UE4SS, the engine and other mods (hidden with -OnlyMod)
       white on dark green    with -Probe: a NEW SAVE LOADED line across the window before each save load
 
+    With -Watch, your mod's [info] and [debug] lines are coloured by their domain tag
+    ("[info] [damage] hit ..."): a watched feature domain in its own colour (see $Domains), any other
+    feature domain white, and the common domains (load, menu, save, probe) as above.
+
     A line without a timestamp continues the line before it (a line break inside one log call):
     it takes that line's colour, indented.
 
@@ -53,6 +57,12 @@
     so every save's lines form their own section. A save load is the mod's probe line
     "[debug] hook ClientRestart" (see $SaveLoadMarkers).
 
+.PARAMETER Watch
+    The feature domains this round watches, for example -Watch damage or -Watch damage,tempering.
+    Each one shows in its own colour, the same in every round: weapons blue, tempering magenta,
+    moyuan dark cyan, damage green. Your mod's other feature lines turn white; the common domains,
+    [warn], [error] and lines without a tag keep the colours above. Without -Watch nothing changes.
+
 .PARAMETER Tail
     How many existing lines to show at the start. Default 40. Use 0 to show only new lines.
 
@@ -68,12 +78,13 @@ param(
     [switch]$OnlyMod,
     [switch]$Compact,
     [switch]$Probe,
+    [string[]]$Watch = @(),
     [int]$Tail = 40,
     [string[]]$Highlight = @()
 )
 
 # This script's version: the same as the repository release it comes from (.claude-plugin/marketplace.json).
-$WatchLogVersion = '0.3.0'
+$WatchLogVersion = '0.4.0'
 
 # Your mod's own line categories: a regex on the message (after "[level] ") and a console colour.
 # The first match wins and replaces the level colour of [info] and [debug] lines; [warn] and
@@ -88,6 +99,23 @@ $ModRules = @()
 # "[debug] hook ClientRestart ... state <id>" at each save load ("hook ClientRestart registered"
 # at start-up is not one). Keep this file ASCII: Windows PowerShell 5.1 reads it as ANSI.
 $SaveLoadMarkers = @('^hook ClientRestart (?!registered)')
+
+# Domain tags your mod writes after the level: "[info] [damage] hit ...". Common domains ($null)
+# keep the level colours. A feature domain shows in its colour when -Watch names it, white otherwise.
+# A watched feature domain missing here takes the next of $SpareColors.
+$Domains = [ordered]@{
+    load      = $null
+    menu      = $null
+    save      = $null
+    probe     = $null
+    weapons   = 'Blue'
+    tempering = 'Magenta'
+    moyuan    = 'DarkCyan'
+    damage    = 'Green'
+}
+$SpareColors = @('DarkGreen', 'DarkMagenta')
+$UnwatchedColor = 'White'
+$TagRx = '^\[([a-z][a-z0-9]*)\] '
 
 $TimeRx = '^\[(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}\.\d{3})\d*\] '
 
@@ -108,7 +136,7 @@ function Get-LineKind([string]$line, [string]$modName) {
     if ($modName) {
         $m = [regex]::Match($rest, '^\[Lua\] \[' + [regex]::Escape($modName) + '\] \[(debug|info|warn|error)\] ?(.*)$')
         if ($m.Success) {
-            if ($m.Groups[1].Value -eq 'info' -and $m.Groups[2].Value -match '^start ') { return 'start' }
+            if ($m.Groups[1].Value -eq 'info' -and ($m.Groups[2].Value -replace $TagRx, '') -match '^start ') { return 'start' }
             return $m.Groups[1].Value
         }
         if ($rest -eq "Mod '$modName' has enabled.txt, starting mod.") { return 'start' }
@@ -117,7 +145,31 @@ function Get-LineKind([string]$line, [string]$modName) {
     return 'other'
 }
 
-function Get-LineColor([string]$kind, [string]$line = '', [array]$rules = $ModRules) {
+function Get-DomainTag([string]$line) {
+    # The domain tag of one of your mod's lines ("[info] [damage] hit ..." gives damage), or ''.
+    $message = ($line -replace $TimeRx, '') -replace '^\[Lua\] \[[^\]]+\] \[\w+\] ?', ''
+    $m = [regex]::Match($message, $TagRx)
+    if ($m.Success) { return $m.Groups[1].Value }
+    return ''
+}
+
+function Get-WatchList([string[]]$watch) {
+    # Domain names, lower case. "powershell -File" passes "damage,tempering" as one string: split it.
+    return @($watch | ForEach-Object { $_ -split '[,; ]+' } | Where-Object { $_ } | ForEach-Object { $_.Trim().ToLowerInvariant() } | Select-Object -Unique)
+}
+
+function Get-WatchColor([string]$tag, [string[]]$watch) {
+    # With -Watch: the colour of a tagged line, or $null to keep the level colour.
+    $watched = Get-WatchList $watch
+    if ($watched.Count -eq 0 -or -not $tag) { return $null }
+    if ($Domains.Contains($tag) -and $null -eq $Domains[$tag]) { return $null }   # common domain
+    if ($watched -notcontains $tag) { return $UnwatchedColor }
+    if ($Domains.Contains($tag)) { return $Domains[$tag] }
+    $extra = @($watched | Where-Object { -not $Domains.Contains($_) })
+    return $SpareColors[[Math]::Min([array]::IndexOf($extra, $tag), $SpareColors.Count - 1)]
+}
+
+function Get-LineColor([string]$kind, [string]$line = '', [array]$rules = $ModRules, [string[]]$watch = @()) {
     # Returns the text colour and the background ($null keeps the console's own background).
     switch ($kind) {
         'start'  { return 'White', 'DarkBlue' }
@@ -125,7 +177,9 @@ function Get-LineColor([string]$kind, [string]$line = '', [array]$rules = $ModRu
         'error'  { return 'Red', $null }
         'warn'   { return 'Yellow', $null }
         { $_ -in 'info', 'debug' } {
-            $message = ($line -replace $TimeRx, '') -replace '^\[Lua\] \[[^\]]+\] \[\w+\] ?', ''
+            $byDomain = Get-WatchColor (Get-DomainTag $line) $watch
+            if ($byDomain) { return $byDomain, $null }
+            $message = (($line -replace $TimeRx, '') -replace '^\[Lua\] \[[^\]]+\] \[\w+\] ?', '') -replace $TagRx, ''
             foreach ($rule in $rules) { if ($message -match $rule.Match) { return $rule.Color, $null } }
             if ($kind -eq 'info') { return 'Cyan', $null }
             return 'Gray', $null
@@ -139,7 +193,8 @@ function Test-SaveLoad([string]$line, [string]$modName, [array]$markers = $SaveL
     if (-not $modName) { return $false }
     $m = [regex]::Match($line, $TimeRx.TrimEnd(' ') + ' \[Lua\] \[' + [regex]::Escape($modName) + '\] \[\w+\] ?(.*)$')
     if (-not $m.Success) { return $false }
-    foreach ($marker in $markers) { if ($m.Groups[3].Value -match $marker) { return $true } }
+    $message = $m.Groups[3].Value -replace $TagRx, ''
+    foreach ($marker in $markers) { if ($message -match $marker) { return $true } }
     return $false
 }
 
@@ -183,7 +238,7 @@ function Write-LogLine([string]$line) {
         $color = $script:Last.Color
         $back = $script:Last.Back
     } else {
-        $color, $back = Get-LineColor $kind $line
+        $color, $back = Get-LineColor $kind $line $ModRules $Watch
         $script:Last = @{ Kind = $kind; Color = $color; Back = $back }
     }
     if (-not (Test-Shown $kind $OnlyMod)) { return }
@@ -243,6 +298,21 @@ function Watch-Log {
     }
 
     Write-Host "watch-log $WatchLogVersion - following $Path (Ctrl+C to stop)" -ForegroundColor DarkCyan
+    $watched = Get-WatchList $Watch
+    if ($watched.Count) {
+        # One legend line: each watched domain in its colour, then the colour of the others.
+        Write-Host 'watching: ' -ForegroundColor DarkCyan -NoNewline
+        foreach ($name in $watched) {
+            if ($Domains.Contains($name) -and $null -eq $Domains[$name]) {
+                Write-Host "$name (common: always shown as usual) " -ForegroundColor Yellow -NoNewline; continue
+            }
+            if (-not $Domains.Contains($name)) {
+                Write-Host "$name (not in the domain table) " -ForegroundColor (Get-WatchColor $name $watched) -NoNewline; continue
+            }
+            Write-Host "$name " -ForegroundColor (Get-WatchColor $name $watched) -NoNewline
+        }
+        Write-Host "- other feature lines white" -ForegroundColor $UnwatchedColor
+    }
     $reader = $null
     $head = $null
     $pending = ''

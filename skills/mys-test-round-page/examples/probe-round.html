@@ -99,7 +99,13 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 .final label{display:block;font:600 15px Inter;margin-bottom:4px}
 .final textarea{width:100%;font:15px Inter;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
 .final textarea#wlog{font:13px/1.45 "JetBrains Mono",Consolas,monospace;white-space:pre;overflow-wrap:normal}
-#wcmd{white-space:normal;overflow-wrap:anywhere}
+.cmd{display:flex;align-items:flex-start;gap:6px;margin:4px 0;padding:6px 6px 6px 10px;border-radius:6px;background:var(--inbg);border:1px solid color-mix(in srgb,var(--in) 35%,transparent)}
+.cmd code{flex:1;color:var(--in);font:600 .9em/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cmd .tok{white-space:nowrap}
+.cmd .cp{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border-radius:5px;border:1px solid color-mix(in srgb,var(--in) 35%,transparent);background:transparent;color:var(--in);cursor:pointer}
+.cmd .cp svg{width:15px;height:15px}
+.cmd .cp.ok{color:#16a34a;border-color:#16a34a}
+#wleg .dom{display:inline-block;background:#0c0c0c;border-radius:4px;padding:0 6px;margin:2px 2px 0 0;font:600 .85em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .setup{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0}
 .setup legend{font:600 15px Inter;padding:0 4px}
 .setup .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
@@ -130,7 +136,7 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 <dl class="lex">
 <dt>Reload</dt><dd>System menu, quit to the main menu, load the save.</dd>
 <dt>Relaunch</dt><dd>Quit the game completely and start it again.</dd>
-<dt>Live log</dt><dd>Before starting the game, open PowerShell in <b>PBZ\platform\steam\ue4ss\</b> and run <span class="i" id="wcmd"></span> (watch-log 0.3.0 or later, from the <b>mys-dev-tools</b> release extracted into that folder). The mod's lines show in colour; its start line is white on dark blue.</dd>
+<dt>Live log</dt><dd>Before starting the game, open PowerShell in <b>PBZ\platform\steam\ue4ss\</b> and run <span class="cmd"><code id="wcmd"></code></span> (watch-log <span id="wver">0.3.0</span> or later, from the <b>mys-dev-tools</b> release extracted into that folder). The mod's lines show in colour; its start line is white on dark blue.<span id="wleg"></span></dd>
 <dt>Probe key</dt><dd>The modifier chosen in Mods Menu, row <b>Probe keys</b> (Ctrl by default, Alt or AltGr), held with an F key of the probe.</dd>
 </dl>
 <p><b>Never save the game.</b> <b>Setup:</b> PBZModLoader, Mods Menu and its Bridge enabled; every other mod disabled, Add Item too; both saves backed up. <b>Markers:</b> in the fights, press <span class="i">Ctrl+F5</span> right after each red attack, <span class="i">Ctrl+F6</span> right after each grip, and <span class="i">Ctrl+F4</span> right after each black attack (second fight).</p>
@@ -188,6 +194,7 @@ const SUB = "Dev build 1.0.0+stage-2.1.2.r3 (not pushed yet). Run 2 crashed on l
 const TESTED = 'build `1.0.0+stage-2.1.2.r3`, which logs config array sizes only and reads only object properties of Mo Yuan, with a debug line before each risky read.';
 const LOOKING = 'Q1 Mo Yuan\'s data to Q4 Player fit in his first fight, without the run 2 crash.';
 const TOGGLE = [];
+const WATCH = [];
 const SETUP = {'Game build': '26936481', 'UE4SS': '4.0.0', 'Mods Menu': '1.5.0', 'Mods Menu UE4SS Bridge': '0.3.1', 'Save type': 'NG, first-fight save'};
 const CASES = [
  {id:'M-1',t:'Install and start',steps:['In UEMM, install {b:mo-yuan-sanguine-1.0.0+stage-2.1.2.r3-dev.zip} (any name is fine: the hash is what counts) over the old build; check {b:MoYuanSanguine} is enabled.','Start {b:watch-log.ps1 -OnlyMod -Probe}, then {i:Relaunch} the game and wait on the main menu.'],
@@ -223,7 +230,20 @@ const isRef = k => Object.values(REF).includes(k);
 const row = k => SHEET.find(x => x[0] === k);
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rich = s => esc(s).replace(/\{([ilnb]):(.*?)\}/g, (_, k, v) => k === 'b' ? `<b>${v}</b>` : `<span class="${k}">${v}</span>`);
+// {c:...} is a command to copy: its own wrapping block with a copy button.
+const CP = '<button type="button" class="cp" title="Copy" aria-label="Copy the command"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></button>';
+// A command wraps only between its words, never inside one ("-Path" stays whole).
+const toks = v => v.split(' ').map(t => `<span class="tok">${t}</span>`).join(' ');
+const rich = s => esc(s).replace(/\{([ilnbc]):(.*?)\}/g, (_, k, v) => k === 'b' ? `<b>${v}</b>` : k === 'c' ? `<span class="cmd"><code>${toks(v)}</code>${CP}</span>` : `<span class="${k}">${v}</span>`);
+// Copy buttons: copy the command's text; the click never ticks the line's checkbox.
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.cp'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const code = b.parentElement.querySelector('code');
+  try { await navigator.clipboard.writeText(code.textContent); b.classList.add('ok'); b.title = 'Copied'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.title = 'Press Ctrl+C'; }
+  setTimeout(() => { b.classList.remove('ok'); b.title = 'Copy'; }, 2000);
+}, true);
 const plain = s => s.replace(/\{[ilnb]:(.*?)\}/g, '$1');
 
 let S = {cases:{}, sheet:{}, fold:{}, setup:{}};
@@ -254,7 +274,18 @@ function lineHtml(k, editable) {
 document.title = TITLE;
 document.getElementById('h1').textContent = TITLE.replace(/ \(build .*\)$/, '');
 document.getElementById('sub').textContent = SUB;
-document.getElementById('wcmd').textContent = `powershell -ExecutionPolicy Bypass -File .\\watch-log.ps1 -OnlyMod${STAGE.type === 'Probe' ? ' -Probe' : ''}`;
+document.getElementById('wcmd').insertAdjacentHTML('afterend', CP);
+document.getElementById('wcmd').innerHTML = toks(esc(`powershell -ExecutionPolicy Bypass -File .\\watch-log.ps1 -OnlyMod${STAGE.type === 'Probe' ? ' -Probe' : ''}${WATCH.length ? ' -Watch ' + WATCH.join(',') : ''}`));
+if (WATCH.length) {
+  // The console colours of watch-log's $Domains (Windows Terminal Campbell palette); a domain not in the table takes the spares.
+  const DOM = {weapons: ['Blue', '#3b78ff'], tempering: ['Magenta', '#b4009e'], moyuan: ['DarkCyan', '#3a96dd'], damage: ['Green', '#16c60c']};
+  const SPARE = [['DarkGreen', '#13a10e'], ['DarkMagenta', '#881798']];
+  let spare = 0;
+  const chip = (name, c) => `<span class="dom" style="color:${c[1]}" title="${c[0]}">${esc(name)}</span>`;
+  document.getElementById('wver').textContent = '0.4.0';
+  document.getElementById('wleg').innerHTML = ' This round watches ' + WATCH.map(d => chip(d, DOM[d] || SPARE[Math.min(spare++, SPARE.length - 1)])).join(' ')
+    + '; other feature lines show ' + chip('white', ['White', '#f2f2f2']) + '. Loading, menu, save and probe lines, warnings and errors keep their usual colours.';
+}
 const casesEl = document.getElementById('cases');
 casesEl.innerHTML = CASES.map(c => {
   const box = (kind, list) => list.map((s, n) => `<li><input type="checkbox" id="${c.id}-${kind}${n}" data-c="${c.id}" data-k="${kind}${n}"><label for="${c.id}-${kind}${n}">${rich(s)}</label></li>`).join('');
