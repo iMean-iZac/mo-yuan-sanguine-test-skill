@@ -12,3 +12,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+out1/
+out2/
+mys-dev-tools-*.zip
+SHA256SUMS

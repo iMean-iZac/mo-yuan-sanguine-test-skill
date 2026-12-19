@@ -50,3 +50,10 @@ jobs:
           $config.Run.Exit = $true
           $config.Output.Verbosity = 'Detailed'
           Invoke-Pester -Configuration $config
+
+      - name: Package the dev tools twice (the zip must be reproducible)
+        run: |
+          scripts/package-tools.sh "v0.0.0-ci" out1
+          sleep 2
+          scripts/package-tools.sh "v0.0.0-ci" out2
+          cmp out1/SHA256SUMS out2/SHA256SUMS || { echo "::error::two builds of the same files gave different zips"; exit 1; }

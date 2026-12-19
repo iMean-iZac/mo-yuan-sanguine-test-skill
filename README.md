@@ -4,7 +4,10 @@ Test tools for the [Mo Yuan Sanguine](https://github.com/iMean-iZac/mo-yuan-sang
 for **Phantom Blade Zero**, with a Claude skill so maintainers of the mod and its forks can run
 test rounds the same way.
 
-Work in progress: nothing is released yet. Already here:
+Releases: each one carries `mys-dev-tools-vX.Y.Z.zip`. Extract it into `<PBZ>\platform\steam\ue4ss\`,
+next to `UE4SS.log`; check it with `Get-FileHash` against the release's `SHA256SUMS`.
+
+In this repository:
 
 - [`skills/mys-test-round-page/`](skills/mys-test-round-page/SKILL.md): the Claude skill and the
   page template for an in-game test round: one card per case, Pass / To confirm / Not pass, the

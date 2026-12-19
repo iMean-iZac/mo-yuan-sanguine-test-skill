@@ -72,6 +72,9 @@ param(
     [string[]]$Highlight = @()
 )
 
+# This script's version: the same as the repository release it comes from (.claude-plugin/marketplace.json).
+$WatchLogVersion = '0.3.0'
+
 # Your mod's own line categories: a regex on the message (after "[level] ") and a console colour.
 # The first match wins and replaces the level colour of [info] and [debug] lines; [warn] and
 # [error] keep theirs. Stages that add log lines add their rows here. Example:
@@ -239,7 +242,7 @@ function Watch-Log {
         }
     }
 
-    Write-Host "Following $Path (Ctrl+C to stop)" -ForegroundColor DarkCyan
+    Write-Host "watch-log $WatchLogVersion - following $Path (Ctrl+C to stop)" -ForegroundColor DarkCyan
     $reader = $null
     $head = $null
     $pending = ''

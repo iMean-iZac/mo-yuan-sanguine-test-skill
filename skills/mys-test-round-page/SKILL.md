@@ -59,4 +59,4 @@ Answer the comment briefly, then carry on in the conversation.
 
 ## Live log
 
-The page's rules tell the tester to run `watch-log.ps1` (from this repository's `tools/watch-log/`) in `PBZ\platform\steam\ue4ss\`. It shows the mod's lines in colour and follows the new `UE4SS.log` that UE4SS starts at each launch. With `-Probe`, each save load starts with a `NEW SAVE LOADED` line.
+The page's rules tell the tester to run `watch-log.ps1` in `PBZ\platform\steam\ue4ss\`. It comes from this repository's releases: `mys-dev-tools-vX.Y.Z.zip`, extracted into that folder, next to `UE4SS.log` (check it against the release's `SHA256SUMS`). Its first line names its version; when a round needs a newer one, say so in the Live log entry. It shows the mod's lines in colour and follows the new `UE4SS.log` that UE4SS starts at each launch. With `-Probe`, each save load starts with a `NEW SAVE LOADED` line.
