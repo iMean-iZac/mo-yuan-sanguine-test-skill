@@ -1,0 +1,62 @@
+---
+name: mys-test-round-page
+description: Build and publish the interactive in-game test page for a Mo Yuan Sanguine (UE4SS Lua mod for Phantom Blade Zero) test round, then record the results. Use whenever a dev build of the mod needs an in-game round.
+license: MIT
+---
+
+# Mo Yuan Sanguine test round page
+
+Each in-game test round of the Mo Yuan Sanguine mod is one interactive page: one card per test case, with steps, pass criteria and a verdict, then a Send section that gives the results as a Markdown file in the shape of the mod's results template v1 (`docs/testing/results/TEMPLATE.md`). Read the mod's `docs/TESTING.md` first: its Lexicon (Reload, Relaunch, tempered, Milestones) is the vocabulary of every page.
+
+For a PBZModLoader (TypeScript) mod, use `pbz-test-round-page` instead: paths, log and rules differ.
+
+## 1. Copy the template
+
+Start from [assets/template.html](assets/template.html): one self-contained HTML file, no build step. Copy it to the round's own file, for example `stage-<ID>/run<N>-test-page.html`, in the working folder. Change only what is marked `EDIT`:
+
+- The `<title>` and the `claude:search` meta in `<head>`.
+- The rules band. Its lexicon (term, then definition) keeps **Reload**, **Relaunch** and **Live log** as they are; keep **Probe key** for probe builds, drop it otherwise, and add a term only when the round uses it. The paragraph below it keeps **Never save the game**, then gives this round's **Setup**, and, when useful, **Not in this round** and **Assumed, not checked yet**.
+- The round data block in the script:
+  - `STAGE`: `{id, name, type}`. `type` is `Probe`, `Feature` or `Tooling`; `Probe` adds `-Probe` to the watch-log command shown in the rules.
+  - `RUN`: the run number. The log goes up as `stage-<id>-<name>-run<N>-UE4SS.log`, the results file is `<date>-<id>-run<N>.md`, and the page keeps its ticks under its own key, so an old run never leaks into a new one.
+  - `BUILD`: the dev build tag, for example `1.0.0+stage-2.1.2.r3`.
+  - `SUB`: one or two sentences under the title: what changed since the last run, what the round checks.
+  - `TESTED` and `LOOKING`: the results file's **Tested** and **Looking for** lines.
+  - `SETUP`: the versions the tester confirms or corrects (game build, UE4SS, Mods Menu, Bridge, save type). Fill in what you know from the last run. `Save type` gets a wide two-line box.
+  - `TOGGLE`: the `SETUP` fields that carry an enabled / disabled toggle (enabled by default), for example `['Damage Lab']`. The results read `1.0.1, enabled` or `1.0.1, disabled`.
+  - `CASES`: `{id, t, steps:[...], pass:[...], dmg?:[keys]}`. Inline markup: `{i:...}` an input (blue key-cap), `{l:...}` a log line to find (green mono), `{n:...}` a line that must not appear (red, struck through), `{b:...}` bold. Put a command meant to be copied last in its step, in its own `{i:...}`, with no full stop after it. The last case tells the tester to paste `UE4SS.log` into the log box, mark the cases, and press Send to Claude: a case checked only after sending (such as Clear this round) is left for the tester to report in the thread.
+  - `SHEET`: keep `SHEET = []`. Damage is read from the mod's `hit` lines in `UE4SS.log` (the mod's `docs/TESTING.md`, Damage bench). The hand-written sheet (`[key, caseId, label, scale]`, line format `[X] Dmg Instances ([Y] Hits) = [Z] dmg`) is the TypeScript version's and stays only until the hit-line sheet is decided.
+  - `FIGURES`: pictures shown above a case, `{before, title, src, alt, caption}`, for example the damage bench inputs above the bench case. Publish the picture with the page.
+
+Everything else stays as it is: collapsible cards with a status icon, Pass / To confirm / Not pass, per-line ticks, notes, Round setup, Save context (As in run, Name / slot, NG+ level, Tempering, Bell point, Weapons equipped; an empty field reads "not given"), Round notes, the UE4SS log box, and the buttons Send to Claude, Copy results, Copy log, Go to next case, Clear this round.
+
+[examples/](examples/) has a probe round (no damage) and a damage round.
+
+## 2. Check it before publishing
+
+Open the page headless (for example with Playwright): no page errors; mark a case Pass and another To confirm with a note, tick a line, fold a card, fill the Round setup, press Copy results and read the Markdown it gives; reload and check the marks are kept. Take screenshots in light, dark and at phone width, and look at them.
+
+## 3. Publish
+
+1. Publish the file as an artifact (`index.html`, plus any `FIGURES` picture) titled like the page, with the icon `checklist`.
+2. Declare the capabilities `{"comments": {}, "assets": {}}` on it. Send to Claude needs comments; the log file needs assets (without it the page still sends and says the log was not attached).
+3. Post one message with the dev zip, the page link, and the watch-log command, and ask the tester to run the round.
+
+Without artifacts, give the tester the HTML file: Copy results still works, and they paste the Markdown back.
+
+## 4. When results arrive
+
+Send to Claude posts the results as a comment, which wakes the session that owns the page. A comment holds at most 4 KiB: the pasted log always goes up as a text asset named in the comment (`UE4SS log file: <name> (asset <id>)`), and results too long for a comment go up as `<date>-<id>-run<N>.md` the same way. Read them with `read_asset`.
+
+Then, in the mod repository:
+
+1. Save the results as `docs/testing/results/<date>-<id>-run<N>.md`. Never edit an old results file.
+2. Fill the **Evidence (log lines)** column from the log, case by case: the page leaves it empty.
+3. Turn the "Not ticked" notes and the round notes into **Hypotheses** rows when they raise a doubt.
+4. Leave out anything private: the tester's name and their install path (write `<GAME>`).
+
+Answer the comment briefly, then carry on in the conversation.
+
+## Live log
+
+The page's rules tell the tester to run `watch-log.ps1` (from this repository's `tools/watch-log/`) in `PBZ\platform\steam\ue4ss\`. It shows the mod's lines in colour and follows the new `UE4SS.log` that UE4SS starts at each launch. With `-Probe`, each save load starts with a `NEW SAVE LOADED` line.
