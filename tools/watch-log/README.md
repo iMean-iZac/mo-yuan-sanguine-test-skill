@@ -30,6 +30,7 @@ and PowerShell 7.
 | `-OnlyMod` | Hides UE4SS, engine and other mods' lines; keeps your mod's lines, its starting line and the Bridge lines. |
 | `-Compact` | Shorter lines: only the time is kept from the date, and your mod's `[Lua] [<name>]` prefix is hidden. Without it, lines show exactly as in the file. |
 | `-Probe` | For probe rounds: a dark green line across the window, with NEW SAVE LOADED centred in it, just before each save load, so each save's lines form their own section. |
+| `-Watch <domains>` | For rounds on one feature: your mod's lines of the watched domains get their own colour, other feature lines turn white. For example `-Watch damage` or `-Watch damage,tempering`. See [Domains (-Watch)](#domains--watch). |
 | `-Tail <n>` | How many existing lines to show first. Default 40; `0` shows only new lines. |
 | `-Highlight 'a','b'` | Marks these words black on yellow. |
 
@@ -59,6 +60,34 @@ To give some of your mod's lines their own colour, add rows to the `$ModRules` t
 the script. Each row is a regex on the message (after `[level] `) and a console colour; it replaces
 the colour of `[info]` and `[debug]` lines, while `[warn]` and `[error]` keep theirs.
 
+## Domains (-Watch)
+
+From stage 2.2.1d on, the mod writes a domain tag after the level of each line:
+`[info] [damage] hit 110 ...`. A round that tests one feature names its domains with `-Watch`, so
+this round's lines stand out from the lines of features tested in earlier rounds.
+
+| Tag | Kind | Lines (examples) | Colour with `-Watch` |
+| --- | --- | --- | --- |
+| `load` | common | start, paths, config.json created or found, bridge folder found, hook ClientRestart registered, ... watch on, hit log on | as without `-Watch` |
+| `menu` | common | events, config.json now, probe keys | as without `-Watch` |
+| `save` | common | hook ClientRestart (a save load), save-context, values game instance, values backpack, main weapons | as without `-Watch` |
+| `probe` | common | probe key F7, probe now, damage read, hits status, save class ... not found | as without `-Watch` |
+| `weapons` | feature | config `<weapon>`, loaded configs | Blue when watched, White otherwise |
+| `tempering` | feature | tempering Tang bAlreadySnapSoul, main weapon key=... | Magenta when watched, White otherwise |
+| `moyuan` | feature | character seen, Mo Yuan scan | DarkCyan when watched, White otherwise |
+| `damage` | feature | damage config, multipliers and power, player stats, weapon info, dummy, series start, hit | Green when watched, White otherwise |
+
+- Common domains are shared by every round: they keep the level colours (cyan `[info]`, gray
+  `[debug]`), watched or not.
+- A watched domain that is not in the table (a feature added later) takes DarkGreen, then
+  DarkMagenta. Add it to the `$Domains` table at the top of the script to give it a fixed colour.
+- `[warn]` stays yellow and `[error]` red in every domain. Start lines, Bridge lines and the
+  `-Probe` bar do not change.
+- Without `-Watch`, or with a mod build that writes no tags, colours are the same as in 0.3.0.
+  `$ModRules` rows still apply to lines that `-Watch` does not colour.
+- The second line of the window lists the watched domains in their colours.
+- `-Compact` keeps the tag, so you can still read each line's domain.
+
 ## Save loads (-Probe)
 
 During probe stages, the mod logs `[debug] hook ClientRestart ... state <id>` each time a save is
@@ -75,6 +104,6 @@ only grows is read on. The file is opened read-only and shared, so the game keep
 
 ## Tests
 
-`tests/watch-log.Tests.ps1` checks the colour rules, `-OnlyMod` and `-Compact` with
-[Pester](https://pester.dev/) 5, on lines from a real `UE4SS.log` whose install path is replaced
+`tests/watch-log.Tests.ps1` checks the colour rules, `-OnlyMod`, `-Compact`, `-Probe` and `-Watch` with
+[Pester](https://pester.dev/) 5, on lines from real `UE4SS.log` files (the `-Watch` ones with the domain tags added) whose install path is replaced
 by `<GAME>`. Run `Invoke-Pester ./tests` from the repository root.
