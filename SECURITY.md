@@ -8,8 +8,9 @@ Include which file is affected, what you saw and how to reproduce it.
 
 ## What the files can touch
 
-Nothing is released yet. Each tool is listed here when it is added, with what it reads, what it
-writes and whether it uses the network.
+Each tool is listed here when it is added, with what it reads, what it writes and whether it uses
+the network. Each release carries `mys-dev-tools-vX.Y.Z.zip` (`watch-log.ps1` only, built
+reproducibly by `scripts/package-tools.sh`) and `SHA256SUMS`: check the zip's hash before you use it.
 
 | Tool | Reads | Writes | Network |
 | --- | --- | --- | --- |

@@ -2,12 +2,19 @@
 
 All notable changes to these tools are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[Semantic Versioning](https://semver.org/). Nothing is released as a tag yet.
+[Semantic Versioning](https://semver.org/). Each release on GitHub carries `mys-dev-tools-vX.Y.Z.zip` and its
+`SHA256SUMS`.
 
-## [0.3.0] - unreleased
+## [0.3.0] - 2026-12-19
+
+The first release, with everything from 0.1.0 and 0.2.0.
 
 ### Added
 
+- The release: `mys-dev-tools-v0.3.0.zip`, laid out to be extracted into `<PBZ>\platform\steam\ue4ss\`
+  (`watch-log.ps1` only, so nothing else lands in that folder), and `SHA256SUMS`. The zip is reproducible: the same files always give
+  the same hash (checked in CI).
+- `watch-log.ps1` prints its version on its first line.
 - `skills/mys-test-round-page/`: the Claude skill (`SKILL.md`) and the test round page template for the mod's
   in-game rounds, from the 2.1.2 round 3 page. Round data in one EDIT block (`STAGE`, `RUN`, `BUILD`, `SUB`,
   `TESTED`, `LOOKING`, `SETUP`, `CASES`, `SHEET`); Round setup and Save context boxes; Copy results gives
@@ -22,14 +29,14 @@ All notable changes to these tools are listed here. The format follows
 - The UE4SS log file name now comes from the round data (the round 3 page sent `...-r2-UE4SS.log`).
 - The watch-log command in the rules wraps on narrow screens.
 
-## [0.2.0] - unreleased
+## [0.2.0] - not released on its own
 
 ### Added
 
 - `watch-log.ps1 -Probe`: a dark green `NEW SAVE LOADED` line across the window before each save load (the
   mod's `[debug] hook ClientRestart` probe line), so each save's lines form their own section.
 
-## [0.1.0] - unreleased
+## [0.1.0] - not released on its own
 
 ### Added
 

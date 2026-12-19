@@ -142,3 +142,10 @@ Describe 'Get-SaveLoadBar' {
         (Get-SaveLoadBar 5).Trim() | Should -Be 'NEW SAVE LOADED'
     }
 }
+
+Describe 'Version' {
+    It 'matches the release version in marketplace.json' {
+        $json = Get-Content -Raw (Join-Path $PSScriptRoot '../.claude-plugin/marketplace.json') | ConvertFrom-Json
+        $WatchLogVersion | Should -Be $json.plugins[0].version
+    }
+}
