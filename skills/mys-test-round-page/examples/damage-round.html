@@ -41,9 +41,12 @@ h1{font:700 clamp(26px,3.6vw,38px)/1.05 "Inter Tight",sans-serif;margin:0 0 4px;
 .top .i,.top .l,.top .n{filter:none}
 .rules{background:var(--panel);border-bottom:1px solid var(--line);font-size:15px}
 .rules p{margin:0}
+.rcard{border:1px solid var(--line);border-radius:10px;background:var(--bg)}.rcard .body{display:block;padding:4px 16px 8px}.rcard.collapsed .head{border-bottom:0}.rcard.collapsed .body{display:none}.rcard.collapsed button.fold span{transform:rotate(-90deg)}
 .case{border:1px solid var(--line);border-radius:10px;margin:0 0 16px;scroll-margin-top:16px;background:var(--bg)}
 .case.pass{border-color:color-mix(in srgb,var(--pass) 55%,var(--line))}.case.confirm{border-color:color-mix(in srgb,var(--conf) 55%,var(--line))}.case.fail{border-color:color-mix(in srgb,var(--fail) 60%,var(--line))}
 .head{display:flex;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
+/* Card headers (cases and rules) use the light green of the subtitle in the page header, with dark green text. */
+.head{background:var(--lime);color:var(--band);border-radius:9px 9px 0 0}.case.collapsed .head,.rcard.collapsed .head{border-radius:9px}.head button.fold{color:var(--band)}.head h2{color:var(--band)}.head .st:not(.pass):not(.confirm):not(.fail){border-color:color-mix(in srgb,var(--band) 45%,transparent);color:var(--band)}
 .case.collapsed .head{border-bottom:0}.case.collapsed .body,.case.collapsed .dmg,.case.collapsed .foot{display:none}
 .st{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 Inter;border:2px solid var(--line);color:var(--mute)}
 .st.pass{background:var(--pass);border-color:var(--pass);color:#fff}.st.confirm{background:var(--conf);border-color:var(--conf);color:#1b1300}.st.fail{background:var(--fail);border-color:var(--fail);color:#fff}
@@ -116,7 +119,8 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 .setup .chkf{display:flex;align-items:center;gap:8px;align-self:end;min-height:40px}.setup .chkf input{width:20px;min-height:20px;margin:0}.setup .chkf label{margin:0;color:var(--ink)}
 .setup .wide{grid-column:span 2}.setup .wide textarea{width:100%;font:15px/1.4 Inter;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}@media (max-width:560px){.setup .wide{grid-column:auto}}
 .setup .togw{display:flex}.setup .togw input{flex:1;min-width:0;border-radius:8px 0 0 8px;border-right:0;height:40px;box-sizing:border-box}.setup .tog{flex:0 0 40px;width:40px;height:40px;box-sizing:border-box;min-height:0;padding:0;margin:0;border:1px solid var(--line);border-left:0;background-clip:padding-box;border-radius:0 8px 8px 0;font:700 20px/38px Inter;color:#fff;background-color:#1a7f37;cursor:pointer}.setup .tog[aria-pressed="false"]{background-color:#cf222e}
-.lex{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0 0 12px;padding:0}.lex dt{font-weight:600;margin:0}.lex dd{margin:0}@media (max-width:560px){.lex{grid-template-columns:1fr}.lex dd{margin-bottom:6px}}
+.rt{border-collapse:collapse;width:100%;margin:0 0 4px;font-size:.92em}.rt th{text-align:left;white-space:nowrap;padding:6px 14px 6px 0;vertical-align:top;font-weight:650}.rt td{padding:6px 0;vertical-align:top}.rt tr+tr th,.rt tr+tr td{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}.rt tbody+tbody tr:first-child th,.rt tbody+tbody tr:first-child td{border-top:2px solid color-mix(in srgb,currentColor 30%,transparent)}
+@media (max-width:560px){.rt th,.rt td{display:block;white-space:normal}.rt th{padding:8px 0 0}.rt td{padding:2px 0 8px}.rt tr+tr td,.rt tbody+tbody tr:first-child td{border-top:0}}
 .fname{font:500 13px "JetBrains Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
 @media(max-width:700px){.body{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}.strip a{height:28px;line-height:28px;font-size:11px}}
 @media(prefers-reduced-motion:no-preference){.case{transition:border-color .25s}}
@@ -131,15 +135,18 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 <div class="legend"><span><span class="i">Input</span> what you press or set</span><span><span class="l">log line</span> find it in the UE4SS log</span><span><span class="n">log line</span> must not appear</span></div>
 </div></header>
 
-<!-- EDIT: rules. The lexicon (term, then definition) keeps Reload, Relaunch and Live log as they are; keep Probe key for probe builds, drop it otherwise, and add a term only when the round uses it. The paragraph below: keep "Never save the game", then this round's Setup, and when useful "Not in this round" and "Assumed, not checked yet". -->
+<!-- EDIT: lexicon. One row per term: keep Reload, Relaunch and Live log as they are; keep Probe key for probe builds, drop it otherwise, and add a term only when the round uses it. The round's own rules come from RULES in the round data below and show under the lexicon, in the same table. -->
 <section class="band rules"><div class="wrap">
-<dl class="lex">
-<dt>Reload</dt><dd>System menu, quit to the main menu, load the save.</dd>
-<dt>Relaunch</dt><dd>Quit the game completely and start it again.</dd>
-<dt>Live log</dt><dd>Before starting the game, open PowerShell in <b>PBZ\platform\steam\ue4ss\</b> and run <span class="cmd"><code id="wcmd"></code></span> (watch-log <span id="wver">0.3.0</span> or later, from the <b>mys-dev-tools</b> release extracted into that folder). The mod's lines show in colour; its start line is white on dark blue.<span id="wleg"></span></dd>
-<dt>Probe key</dt><dd>The modifier chosen in Mods Menu, row <b>Probe keys</b> (Ctrl by default, Alt or AltGr), held with an F key of the probe.</dd>
-</dl>
-<p><b>Never save the game.</b> <b>Setup:</b> PBZModLoader, Mods Menu and its Bridge enabled; every other mod disabled; the save backed up. <b>Measuring damage:</b> keep the same gear all session. A measurement = clear your damage counter, do the <b>same attack string</b> on the same target, then fill the damage line in the case: damage instances, hits, total damage.</p>
+<article class="rcard" id="rulescard"><div class="head"><h2>Rules and words used</h2>
+<button type="button" class="fold" data-fold="rules" aria-expanded="true" aria-label="Collapse the rules"><span>▾</span></button></div>
+<div class="body">
+<table class="rt" id="rt"><tbody>
+<tr><th scope="row">Reload</th><td>System menu, quit to the main menu, load the save.</td></tr>
+<tr><th scope="row">Relaunch</th><td>Quit the game completely and start it again.</td></tr>
+<tr><th scope="row">Live log</th><td>Before starting the game, open PowerShell in <b>PBZ\platform\steam\ue4ss\</b> and run <span class="cmd"><code id="wcmd"></code></span> (watch-log <span id="wver">0.3.0</span> or later, from the <b>mys-dev-tools</b> release extracted into that folder). The mod's lines show in colour; its start line is white on dark blue.<span id="wleg"></span></td></tr>
+<tr><th scope="row">Probe key</th><td>The modifier chosen in Mods Menu, row <b>Probe keys</b> (Ctrl by default, Alt or AltGr), held with an F key of the probe.</td></tr>
+</tbody><tbody id="rules"></tbody></table>
+</div></article>
 </div></section>
 
 <main class="band"><div class="wrap">
@@ -206,6 +213,11 @@ const CASES = [
 const TOGGLE = ['Damage Lab'];
 const WATCH = ['damage'];
 const FIGURES = [];
+const RULES = [
+  ['Never save the game', 'Not even once in this round.'],
+  ['Setup', 'PBZModLoader, Mods Menu and its Bridge enabled; every other mod disabled; the save backed up.'],
+  ['Measuring damage', 'Keep the same gear all session. A measurement = clear your damage counter, do the {b:same attack string} on the same target, then fill the damage line in the case: damage instances, hits, total damage.']
+];
 const SHEET = [['ref','D-2','x1 before the change',1],['half','D-2','x0.5 at once',0.5],['hot','D-3','x0.5 after hot reload',0.5]];
 // ===== End of round data =====
 // A new localStorage key per round, so old ticks never leak into a new round.
@@ -277,6 +289,7 @@ if (WATCH.length) {
   document.getElementById('wleg').innerHTML = ' This round watches ' + WATCH.map(d => chip(d, DOM[d] || SPARE[Math.min(spare++, SPARE.length - 1)])).join(' ')
     + '; other feature lines show ' + chip('white', ['White', '#f2f2f2']) + '. Loading, menu, save and probe lines, warnings and errors keep their usual colours.';
 }
+document.getElementById('rules').innerHTML = RULES.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${rich(v)}</td></tr>`).join('');
 const casesEl = document.getElementById('cases');
 casesEl.innerHTML = CASES.map(c => {
   const box = (kind, list) => list.map((s, n) => `<li><input type="checkbox" id="${c.id}-${kind}${n}" data-c="${c.id}" data-k="${kind}${n}"><label for="${c.id}-${kind}${n}">${rich(s)}</label></li>`).join('');
@@ -313,6 +326,10 @@ function fill() {
 }
 
 function paint() {
+  // The rules card folds like a case card; its state is kept with the round.
+  const rc = document.getElementById('rulescard'), rb = rc.querySelector('button.fold');
+  rc.classList.toggle('collapsed', !!S.fold.rules);
+  rb.setAttribute('aria-expanded', String(!S.fold.rules)); rb.setAttribute('aria-label', `${S.fold.rules ? 'Expand' : 'Collapse'} the rules`);
   let n = {pass:0, confirm:0, fail:0};
   document.getElementById('strip').innerHTML = CASES.map(c => {
     const s = st(c.id).status; if (s) n[s]++;
@@ -349,6 +366,7 @@ casesEl.addEventListener('input', e => {
   if (t.tagName === 'TEXTAREA') { st(t.dataset.c).note = t.value; save(); }
   else if (t.dataset.f) { (S.sheet[t.dataset.d] = S.sheet[t.dataset.d] || {})[t.dataset.f] = t.value.trim(); save(); fill(); paint(); }
 });
+document.querySelector('#rulescard button.fold').addEventListener('click', () => { S.fold.rules = !S.fold.rules; save(); paint(); });
 casesEl.addEventListener('click', e => {
   const f = e.target.closest('button[data-fold]');
   if (f) { S.fold[f.dataset.fold] = !S.fold[f.dataset.fold]; save(); paint(); return; }

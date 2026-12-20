@@ -5,6 +5,18 @@ All notable changes to these tools are listed here. The format follows
 [Semantic Versioning](https://semver.org/). Each release on GitHub carries `mys-dev-tools-vX.Y.Z.zip` and its
 `SHA256SUMS`.
 
+## [Unreleased]
+
+### Changed
+
+- Test round page template: the rules band is one two-column table (bold label, text, thin row lines).
+  The lexicon (Reload, Relaunch, Live log, Probe key) is its first rows; the round's own rules follow
+  from a new `RULES` list in the EDIT block (`[label, text]` rows, same markup as `CASES`), replacing
+  the single dense paragraph. On phones each label sits above its text. The table sits in a "Rules and words used"
+  card with a collapse arrow, like a case card; open or closed is kept with the round.
+- Every card header (rules and cases) uses the light green of the page subtitle, with dark green text. No change to watch-log, so no
+  release.
+
 ## [0.4.0] - unreleased
 
 ### Added
