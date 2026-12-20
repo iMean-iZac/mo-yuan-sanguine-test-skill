@@ -1,0 +1,33 @@
+/* Sanguine Dusk theme 1.0.0: one look for every document of the project.
+   Source of truth: theme/sanguine-dusk.css in mo-yuan-sanguine-test-skill. Read theme/THEME.md first.
+   Pages copy this block between the THEME markers; scripts/sync-theme.py writes the copies and CI checks them. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=ZCOOL+XiaoWei&display=swap");
+:root{color-scheme:light dark;
+/* page */
+--bg:light-dark(#f8f3ef,#120c0c);--surface:light-dark(#fffaf7,#1b1212);--ink:light-dark(#241414,#f1e4df);
+--mute:light-dark(#75605b,#b09a94);--line:light-dark(#e6d6d0,#352424);
+/* page header band and card headers */
+--header:light-dark(#4a0d14,#2a080c);--header-text:#fbeee8;--header-sub:#e0a07a;--card-head:light-dark(#f3dfd6,#2b1a1a);
+/* meaning colours: one meaning each (THEME.md) */
+--accent:light-dark(#b4552b,#f08a5d);--link:light-dark(#9c3b1c,#f2a07b);
+--input:light-dark(#2f4f78,#a4c3ea);--log:light-dark(#355e3b,#a6d6ad);
+--pass:light-dark(#2e6e3f,#82cc94);--confirm:light-dark(#a5660a,#f0b65a);--fail:light-dark(#b3141c,#ff7a7a);
+/* figure step stroke: wine in light, copper in dark */
+--step:light-dark(#4a0d14,#f08a5d);
+/* soft backgrounds made from the meaning colours */
+--input-bg:color-mix(in srgb,var(--input) 9%,var(--surface));--log-bg:color-mix(in srgb,var(--log) 9%,var(--surface));
+--fail-bg:color-mix(in srgb,var(--fail) 8%,var(--surface));
+/* charts, in this order */
+--chart-1:#4a0d14;--chart-2:#b4552b;--chart-3:#d9a441;--chart-4:#6a5a7a;--chart-5:#2e6e3f;
+/* type */
+--font-head:"ZCOOL XiaoWei","Songti SC",serif;--font-text:Inter,system-ui,sans-serif;--font-code:"JetBrains Mono",Consolas,ui-monospace,monospace;
+--fs-title:28px;--fs-section:19px;--fs-text:15px;--fs-small:13px;--fs-code:13px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* figures: pictures and charts sit in a thin frame with a "Figure N." caption under them */
+figure.fig{margin:14px 0 20px}
+figure.fig>img,figure.fig>picture>img,figure.fig>svg,figure.fig>.pic{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+/* dark theme: a picture with no dark version of its own is dimmed, so a light picture does not glare */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) figure.fig>img:not(.dark-ready){filter:brightness(.78) contrast(1.05)}}
+:root[data-theme=dark] figure.fig>img:not(.dark-ready){filter:brightness(.78) contrast(1.05)}
+figure.fig>figcaption{margin-top:6px;font:var(--fs-small)/1.45 var(--font-text);color:var(--mute)}
+figure.fig>figcaption b{font:400 14px var(--font-head);color:var(--ink);margin-inline-end:.35em}

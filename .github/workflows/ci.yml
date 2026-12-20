@@ -51,6 +51,9 @@ jobs:
           $config.Output.Verbosity = 'Detailed'
           Invoke-Pester -Configuration $config
 
+      - name: Theme copies match theme/sanguine-dusk.css
+        run: python3 scripts/sync-theme.py --check
+
       - name: Package the dev tools twice (the zip must be reproducible)
         run: |
           scripts/package-tools.sh "v0.0.0-ci" out1

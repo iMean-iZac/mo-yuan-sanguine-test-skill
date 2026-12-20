@@ -18,6 +18,8 @@ In this repository:
   play, and keeps following it when the game restarts.
 - [`tools/md-view/`](tools/md-view/README.md): renders any Markdown file (a stage plan, a results
   file) as a clean page for reading, with left-aligned tables that wrap and stack on phones.
+- [`theme/`](theme/THEME.md): the Sanguine Dusk theme every document uses (colour roles, fonts,
+  figure shapes); `scripts/sync-theme.py` copies it into the page templates.
 
 To install the skill in Claude Code: `/plugin marketplace add iMean-iZac/mo-yuan-sanguine-test-skill`,
 then `/plugin install mys-test-round-page@mo-yuan-sanguine-test-skill`.
