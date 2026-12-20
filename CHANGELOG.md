@@ -7,6 +7,10 @@ All notable changes to these tools are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Round page: a Files box after the UE4SS log box (Add files or drop, one status per file, remove button). Send to Claude uploads pictures, videos, PDF and text files up to 32 MiB each and lists their asset ids; crash dumps (.dmp), .zip, save files and bigger files are listed under "Attach in the thread". Copy results adds a `## Files` part. New optional `FILE_HINT` line in the EDIT block.
+
 ### Changed
 
 - Round page: the Save type box is now a row of badges (`SAVE_TYPES` in the EDIT block), all off at first, on the right of the Round setup box; the tester clicks the ones that fit.

@@ -161,7 +161,17 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 .setup .cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 0}.setup .cols2 .stack{display:grid;gap:10px;align-content:start;padding-inline-end:20px}.setup .cols2 .sep{border-inline-start:1px solid var(--line);padding-inline:20px 0}.setup .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}.setup .pair .asin{margin:0;min-height:40px}.setup .pair .span2{grid-column:span 2;margin-top:16px}.setup .pair .asin:not(.span2) label{white-space:nowrap}
 @media (max-width:560px){.setup .cols2{grid-template-columns:minmax(0,1fr)}.setup .cols2 .stack{padding:0}.setup .cols2 .sep{border-inline-start:0;border-top:1px solid var(--line);padding:10px 0 0}.setup .pair .span2{margin-top:0}.setup .pair .asin select{min-width:56px}}
 .setup .chkf{display:flex;align-items:center;gap:8px;align-self:end;min-height:40px}.setup .chkf input{width:20px;min-height:20px;margin:0}.setup .chkf label{margin:0;color:var(--ink)}
-.setup .lab{display:block;font:500 var(--fs-small) var(--font-text);color:var(--mute);margin:0 0 6px}
+.setup .lab,#filesbox .lab{display:block;font:500 var(--fs-small) var(--font-text);color:var(--mute);margin:0 0 6px}
+.drop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:8px;background:var(--surface)}
+.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.flist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.flist:empty{display:none}
+.flist li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:var(--fs-small)}
+.flist .fn{flex:1;min-width:0;overflow-wrap:anywhere;font-family:var(--font-code)}.flist .fs{color:var(--mute);white-space:nowrap}
+.flist .fst{font-weight:600;white-space:nowrap}.flist .fst.ready{color:var(--mute)}.flist .fst.sent{color:var(--pass)}.flist .fst.thread{color:var(--confirm)}.flist .fst.failed{color:var(--fail)}
+.flist button.frm{min-height:0;width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.fhint{margin:0 0 6px}
+.flist .fm{display:flex;gap:10px;align-items:center}
+@media (max-width:560px){.flist li{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.flist .fn{grid-column:1}.flist .fm{grid-column:1;grid-row:2}.flist button.frm{grid-column:2;grid-row:1/3}}
 .badges{display:flex;flex-wrap:wrap;gap:8px}
 .badges button.badge{min-height:0;height:30px;padding:0 12px;border-radius:99px;font:500 var(--fs-small) var(--font-text);background:var(--surface);color:var(--mute);border:1px solid var(--line);cursor:pointer}
 .badges button.badge[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
@@ -231,6 +241,11 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 <div><label for="rnote">Notes for the whole round</label><textarea id="rnote" rows="3" placeholder="Anything that does not belong to one case: what you noticed, questions, ideas"></textarea></div>
 <div><label for="wlog">UE4SS log</label><textarea id="wlog" rows="6" spellcheck="false" placeholder="After the last case: open PBZ\platform\steam\ue4ss\UE4SS.log in Notepad, press Ctrl+A, Ctrl+C, and paste here (before you relaunch the game, which starts a new log)"></textarea>
 <div class="small">Sent as the file <span class="fname" id="fname"></span> <span id="wsize"></span></div></div>
+<div id="filesbox"><span class="lab" id="files-l">Files</span>
+<p class="small fhint" id="fhint" hidden></p>
+<div class="drop" id="drop"><input type="file" id="fpick" multiple hidden><button type="button" id="fadd"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Add files</button><span class="small">or drop them here</span></div>
+<ul class="flist" id="flist" aria-labelledby="files-l"></ul>
+<div class="small">Pictures, videos, PDF and text files (.log, .txt, .ini, .xml, .json, .csv, .md) up to 32 MiB each go up when you press Send to Claude. The list lives in this open page only: a reload empties it. Crash dumps (.dmp), .zip and save files can't be stored by the page: attach them in the thread.</div></div>
 <div class="small">Results file: <span class="fname" id="rname"></span></div>
 </div>
 <div class="act">
@@ -279,6 +294,7 @@ const CASES = [
 ];
 const SHEET = [];
 const FIGURES = [];
+const FILE_HINT = 'Add a screenshot of anything odd on screen. If the game crashes, attach its crash dump (.dmp) in the thread.';
 const RULES = [
   ['Never save the game', 'Not even once in this round.'],
   ['Setup', 'PBZModLoader, Mods Menu and its Bridge enabled; every other mod disabled, Add Item too; both saves backed up.'],
@@ -460,7 +476,7 @@ function summary() {
     '| | |', '| :--- | :--- |', `| **Stage** | ${STAGE.id} · ${cell(STAGE.name)} |`, `| **Build tag** | \`${BUILD}\` |`, `| **Date** | ${cell(val0('Date'))} |`];
   for (const k of Object.keys(SETUP)) L.push(`| **${k}** | ${[cell(val0(k)), TOGGLE.includes(k) ? (togOn(k) ? 'enabled' : 'disabled') : ''].filter(Boolean).join(', ') || 'none'} |`);
   L.push(`| **Save type** | ${saveOn().map(cell).join(', ') || 'not given'} |`);
-  L.push('', '## Save context', '', ...ctxMd(), '', '## Cases', '',
+  L.push('', '## Save context', '', ...ctxMd(), ...filesMd(), '', '## Cases', '',
     '| Case | Verdict | Evidence (log lines) | Notes |', '| :--- | :--- | :--- | :--- |');
   for (const c of CASES) {
     const s = st(c.id);
@@ -561,6 +577,61 @@ document.getElementById('copylog').addEventListener('click', async e => {
   setTimeout(() => { b.textContent = 'Log'; }, 2500);
 });
 
+// Files box: picked files stay in this open page; Send to Claude uploads the ones the page can store.
+// A sent file is kept in the round state by name, size and asset id, so Copy results still lists it after a reload.
+const FMAX = 32 * 1024 * 1024;
+const TEXT_EXT = ['log', 'txt', 'ini', 'xml', 'json', 'csv', 'md'];
+let picked = [];
+const ext = n => (n.match(/\.([^.]+)$/) || [, ''])[1].toLowerCase();
+const fsize = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+// The type the file goes up as, or '' when the page cannot store it.
+function ftype(f) {
+  const t = f.type || '';
+  if (/^(image|video)\//.test(t) || t === 'application/pdf') return t;
+  if (TEXT_EXT.includes(ext(f.name))) return 'text/plain';
+  return '';
+}
+function fstate(x) {
+  if (x.id) return ['sent', 'Sent'];
+  if (x.size > FMAX) return ['thread', 'Too big: send in the thread'];
+  if (!x.type) return ['thread', 'Send in the thread'];
+  if (x.failed) return ['failed', 'Failed: ' + x.failed];
+  return ['ready', 'Ready'];
+}
+const flistEl = document.getElementById('flist');
+function paintFiles() {
+  const rows = [...(S.files || []).map((f, n) => ({...f, sentIx: n})), ...picked];
+  flistEl.innerHTML = rows.map((x, n) => { const [c, l] = fstate(x);
+    return `<li><span class="fn">${esc(x.name)}</span><span class="fm"><span class="fs">${fsize(x.size)}</span><span class="fst ${c}">${esc(l)}</span></span>`
+      + `<button type="button" class="frm" data-n="${n}" aria-label="Remove ${esc(x.name)} from the list" title="Remove from the list"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></li>`; }).join('');
+}
+function addFiles(list) {
+  for (const f of list) picked.push({name: f.name, size: f.size, type: ftype(f), file: f});
+  paintFiles();
+}
+flistEl.addEventListener('click', e => { const b = e.target.closest('.frm'); if (!b) return;
+  const n = +b.dataset.n, sent = (S.files || []).length;
+  if (n < sent) { S.files.splice(n, 1); save(); } else picked.splice(n - sent, 1);
+  paintFiles(); });
+const fpick = document.getElementById('fpick'), drop = document.getElementById('drop');
+document.getElementById('fadd').addEventListener('click', () => fpick.click());
+fpick.addEventListener('change', () => { addFiles(fpick.files); fpick.value = ''; });
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+if (FILE_HINT) { const h = document.getElementById('fhint'); h.hidden = false; h.textContent = FILE_HINT; }
+// The Files part of the results: sent files with their asset id, then the ones to attach in the thread.
+function filesMd() {
+  const sent = S.files || [], ready = picked.filter(x => fstate(x)[0] === 'ready' || fstate(x)[0] === 'failed'), thread = picked.filter(x => fstate(x)[0] === 'thread');
+  if (!sent.length && !picked.length) return [];
+  const L = ['', '## Files', ''];
+  for (const x of sent) L.push(`- \`${cell(x.name)}\` (${fsize(x.size)}): sent, asset ${x.id}`);
+  for (const x of ready) L.push(`- \`${cell(x.name)}\` (${fsize(x.size)}): not sent yet`);
+  if (thread.length) { L.push('', 'Attach in the thread:', ''); for (const x of thread) L.push(`- \`${cell(x.name)}\` (${fsize(x.size)})`); }
+  return L;
+}
+paintFiles();
+
 // Uploads a text file through the assets capability; resolves its id, or throws.
 let assetsNs = null;
 async function upload(text) {
@@ -586,12 +657,18 @@ if (window.claude && typeof window.claude.use === 'function') {
     if (!c) { sendSt.textContent = 'Sending is not available in this view. Use Copy results.'; return; }
     checkSend();
   }).catch(() => { sendSt.textContent = 'Sending is not available in this view. Use Copy results.'; });
-  window.claude.use('assets').then(a => { assetsNs = a; }).catch(() => {});
+  window.claude.use('assets').then(a => { assetsNs = a; if (!a) document.getElementById('filesbox').hidden = true; }).catch(() => { document.getElementById('filesbox').hidden = true; });
 } else sendSt.textContent = 'Sending works only on the published page. Use Copy results.';
 sendBtn.addEventListener('click', async () => {
   if (!comments) return;
   sendBtn.disabled = true; sendSt.textContent = 'Sending...';
   const anchor = await comments.anchorFor(document.getElementById('send')).catch(() => null);
+  // Ready files go up first, so the results list their asset ids.
+  for (const x of picked.filter(y => ['ready', 'failed'].includes(fstate(y)[0]))) {
+    try { if (!assetsNs) throw {code: 'no_assets'}; const r = await assetsNs.upload(new Blob([x.file], {type: x.type}), {type: x.type}); (S.files = S.files || []).push({name: x.name, size: x.size, id: r.id}); x.done = true; }
+    catch (e) { x.failed = (e && e.code) || 'error'; }
+  }
+  picked = picked.filter(x => !x.done); save(); paintFiles();
   let text = summary();
   const extra = [];
   // The log goes up as a file; the comment names it. Results too long for a comment go up as a file too.
@@ -630,6 +707,7 @@ document.getElementById('yes').addEventListener('click', () => {
   S = {cases:{}, sheet:{}, fold:{}, setup:{}}; save();
   for (const i of document.querySelectorAll('input')) { if (i.type === 'checkbox') i.checked = false; else i.value = ''; }
   for (const t of document.querySelectorAll('textarea')) t.value = '';
+  picked = []; paintFiles();
   fillSetup(); showSize(); out.hidden = true; dlg.classList.remove('open'); paint();
 });
 paint();
