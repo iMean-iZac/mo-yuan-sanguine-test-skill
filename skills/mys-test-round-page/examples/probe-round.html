@@ -6,122 +6,171 @@
 <!-- EDIT: page title and search words (stage, name, run). -->
 <title>Mo Yuan Sanguine 2.1.2 Probe: Mo Yuan in the base game, run 3</title>
 <meta name="claude:search" content="Mo Yuan Sanguine 2.1.2 probe run 3 example test page">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* THEME sanguine-dusk BEGIN */
+/* Sanguine Dusk theme 1.0.0: one look for every document of the project.
+   Source of truth: theme/sanguine-dusk.css in mo-yuan-sanguine-test-skill. Read theme/THEME.md first.
+   Pages copy this block between the THEME markers; scripts/sync-theme.py writes the copies and CI checks them. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=ZCOOL+XiaoWei&display=swap");
+:root{color-scheme:light dark;
+/* page */
+--bg:light-dark(#f8f3ef,#120c0c);--surface:light-dark(#fffaf7,#1b1212);--ink:light-dark(#241414,#f1e4df);
+--mute:light-dark(#75605b,#b09a94);--line:light-dark(#e6d6d0,#352424);
+/* page header band and card headers */
+--header:light-dark(#4a0d14,#2a080c);--header-text:#fbeee8;--header-sub:#e0a07a;--card-head:light-dark(#f3dfd6,#2b1a1a);
+/* meaning colours: one meaning each (THEME.md) */
+--accent:light-dark(#b4552b,#f08a5d);--link:light-dark(#9c3b1c,#f2a07b);
+--input:light-dark(#2f4f78,#a4c3ea);--log:light-dark(#355e3b,#a6d6ad);
+--pass:light-dark(#2e6e3f,#82cc94);--confirm:light-dark(#a5660a,#f0b65a);--fail:light-dark(#b3141c,#ff7a7a);
+/* figure step stroke: wine in light, copper in dark */
+--step:light-dark(#4a0d14,#f08a5d);
+/* soft backgrounds made from the meaning colours */
+--input-bg:color-mix(in srgb,var(--input) 9%,var(--surface));--log-bg:color-mix(in srgb,var(--log) 9%,var(--surface));
+--fail-bg:color-mix(in srgb,var(--fail) 8%,var(--surface));
+/* charts, in this order */
+--chart-1:#4a0d14;--chart-2:#b4552b;--chart-3:#d9a441;--chart-4:#6a5a7a;--chart-5:#2e6e3f;
+/* type */
+--font-head:"ZCOOL XiaoWei","Songti SC",serif;--font-text:Inter,system-ui,sans-serif;--font-code:"JetBrains Mono",Consolas,ui-monospace,monospace;
+--fs-title:28px;--fs-section:19px;--fs-text:15px;--fs-small:13px;--fs-code:13px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* figures: pictures and charts sit in a thin frame with a "Figure N." caption under them */
+figure.fig{margin:14px 0 20px}
+figure.fig>img,figure.fig>picture>img,figure.fig>svg,figure.fig>.pic{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+/* dark theme: a picture with no dark version of its own is dimmed, so a light picture does not glare */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) figure.fig>img:not(.dark-ready){filter:brightness(.78) contrast(1.05)}}
+:root[data-theme=dark] figure.fig>img:not(.dark-ready){filter:brightness(.78) contrast(1.05)}
+figure.fig>figcaption{margin-top:6px;font:var(--fs-small)/1.45 var(--font-text);color:var(--mute)}
+figure.fig>figcaption b{font:400 14px var(--font-head);color:var(--ink);margin-inline-end:.35em}
+/* THEME END */
 /* VOICE: a test pilot's checklist: calm, exact, nothing decorative.
    IDEA: a flight-test card, one row per case, ticked off in order.
    PICTURE: the checklist itself, with a segmented progress strip in the header band.
-   COLOUR and TYPE: deep green band, lime-white, coral for trouble; Inter Tight + Inter, mono for log lines.
+   COLOUR and TYPE: Sanguine Dusk theme (theme/THEME.md): wine header band, warm paper, red only for trouble; ZCOOL XiaoWei headings, Inter text, JetBrains Mono log lines.
    LAYOUT: band with title, progress and legend; cases stacked; damage sheet and results at the foot. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#14201c,#e8efe9);--mute:light-dark(#5b6b65,#9db0a8);
---line:light-dark(#dfe6e2,#26332e);--panel:light-dark(#f4f8f5,#16211d);
---band:#00463c;--lime:#e6f5c8;--coral:#ff6f59;
---in:light-dark(#0b5cad,#8cc4ff);--inbg:light-dark(#eaf3fd,#132538);
---log:light-dark(#0b6b3a,#8fe0b0);--logbg:light-dark(#ecf7f0,#12261b);
---no:light-dark(#b42318,#ff9b8c);--nobg:light-dark(#fdeceb,#2d1614);
---pass:light-dark(#0b7a43,#5fd394);--conf:light-dark(#a15c00,#ffc061);--fail:light-dark(#c4320a,#ff8a75)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Page roles built from the theme (THEME.md): --panel is a quiet tint for footers and reference rows. */
+:root{--panel:color-mix(in srgb,var(--card-head) 45%,var(--surface))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-text)/1.55 var(--font-text);overflow-x:clip}
 .band{padding:16px max(5vw,16px)}
-.top{background:var(--band);color:#fff}
+.top{background:var(--header);color:var(--header-text)}
 .wrap{max-width:1100px;margin:0 auto}
-h1{font:700 clamp(26px,3.6vw,38px)/1.05 "Inter Tight",sans-serif;margin:0 0 4px;text-wrap:balance}
-.sub{color:var(--lime);margin:0 0 12px;font-size:15px}
+h1{font:400 var(--fs-title)/1.15 var(--font-head);margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--header-sub);margin:0 0 12px;font-size:var(--fs-text)}
 .strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin:0 0 8px}
-.strip a{height:34px;border-radius:5px;background:rgba(255,255,255,.14);color:#fff;font:600 12px/34px Inter;text-align:center;text-decoration:none}
-.strip a.pass{background:#2fa66a}.strip a.confirm{background:#e0a030;color:#1b1300}.strip a.fail{background:var(--coral);color:#2a0700}
-.count{font-size:14px;color:var(--lime)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:#fff}
-.i{color:var(--in);background:var(--inbg);border:1px solid color-mix(in srgb,var(--in) 35%,transparent);border-radius:5px;padding:0 5px;font-weight:600;white-space:nowrap}
-.l,.n{font:500 13.5px/1.5 "JetBrains Mono",Consolas,monospace;border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
-.l{color:var(--log);background:var(--logbg)}.n{color:var(--no);background:var(--nobg);text-decoration:line-through;text-decoration-thickness:1px}
+.strip a{height:34px;border-radius:5px;background:rgba(255,255,255,.14);color:#fff;font:600 12px/34px var(--font-text);text-align:center;text-decoration:none}
+/* the header band is dark in both themes, so the strip uses the dark-theme meaning colours */
+.strip a.pass{background:#82cc94;color:#0f1f13}.strip a.confirm{background:#f0b65a;color:#1b1300}.strip a.fail{background:#ff7a7a;color:#2a0707}
+.count{font-size:14px;color:var(--header-sub)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--header-text)}
+.i{color:var(--input);background:var(--input-bg);border:1px solid color-mix(in srgb,var(--input) 35%,transparent);border-radius:5px;padding:0 5px;font-weight:600;white-space:nowrap}
+.l,.n{font:500 var(--fs-code)/1.5 var(--font-code);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.l{color:var(--log);background:var(--log-bg)}.n{color:var(--fail);background:var(--fail-bg);text-decoration:line-through;text-decoration-thickness:1px}
 .top .i,.top .l,.top .n{filter:none}
-.rules{background:var(--panel);border-bottom:1px solid var(--line);font-size:15px}
+/* the rules band has the page background, like the space around the case cards; its bottom border separates it from the cases */
+.rules{background:var(--bg);border-bottom:1px solid var(--line);font-size:var(--fs-text)}
 .rules p{margin:0}
-.rcard{border:1px solid var(--line);border-radius:10px;background:var(--bg)}.rcard .body{display:block;padding:4px 16px 8px}.rcard.collapsed .head{border-bottom:0}.rcard.collapsed .body{display:none}.rcard.collapsed button.fold span{transform:rotate(-90deg)}
-.case{border:1px solid var(--line);border-radius:10px;margin:0 0 16px;scroll-margin-top:16px;background:var(--bg)}
-.case.pass{border-color:color-mix(in srgb,var(--pass) 55%,var(--line))}.case.confirm{border-color:color-mix(in srgb,var(--conf) 55%,var(--line))}.case.fail{border-color:color-mix(in srgb,var(--fail) 60%,var(--line))}
+.rcard{border:1px solid var(--line);border-radius:10px;background:var(--surface)}.rcard .body{display:block;padding:4px 16px 8px}.rcard.collapsed .head{border-bottom:0}.rcard.collapsed .body{display:none}.rcard.collapsed button.fold span{transform:rotate(-90deg)}
+.case{border:1px solid var(--line);border-radius:10px;margin:0 0 16px;scroll-margin-top:16px;background:var(--surface)}
+.case.pass{border-color:color-mix(in srgb,var(--pass) 55%,var(--line))}.case.confirm{border-color:color-mix(in srgb,var(--confirm) 55%,var(--line))}.case.fail{border-color:color-mix(in srgb,var(--fail) 60%,var(--line))}
 .head{display:flex;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid var(--line)}
-/* Card headers (cases and rules) use the light green of the subtitle in the page header, with dark green text. */
-.head{background:var(--lime);color:var(--band);border-radius:9px 9px 0 0}.case.collapsed .head,.rcard.collapsed .head{border-radius:9px}.head button.fold{color:var(--band)}.head h2{color:var(--band)}.head .st:not(.pass):not(.confirm):not(.fail){border-color:color-mix(in srgb,var(--band) 45%,transparent);color:var(--band)}
+/* Card headers (cases and rules) use the theme's card head colour with ink text. */
+.head{background:var(--card-head);color:var(--ink);border-radius:9px 9px 0 0}.case.collapsed .head,.rcard.collapsed .head{border-radius:9px}.head button.fold{color:var(--ink)}.head h2{color:var(--ink)}.head .st:not(.pass):not(.confirm):not(.fail){border-color:color-mix(in srgb,var(--ink) 35%,transparent);color:var(--mute)}
 .case.collapsed .head{border-bottom:0}.case.collapsed .body,.case.collapsed .dmg,.case.collapsed .foot{display:none}
-.st{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 Inter;border:2px solid var(--line);color:var(--mute)}
-.st.pass{background:var(--pass);border-color:var(--pass);color:#fff}.st.confirm{background:var(--conf);border-color:var(--conf);color:#1b1300}.st.fail{background:var(--fail);border-color:var(--fail);color:#fff}
+.st{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--font-text);border:2px solid var(--line);color:var(--mute)}
+.st.pass{background:var(--pass);border-color:var(--pass);color:var(--surface)}.st.confirm{background:var(--confirm);border-color:var(--confirm);color:#1b1300}.st.fail{background:var(--fail);border-color:var(--fail);color:var(--surface)}
 button.fold{flex:none;width:44px;min-height:44px;padding:0;border:0;background:transparent;font-size:18px;color:var(--mute)}
 button.fold span{display:inline-block;transition:transform .2s}.case.collapsed button.fold span{transform:rotate(-90deg)}
 .dmg{padding:10px 16px;border-top:1px solid var(--line);display:grid;gap:10px}
-.dmg h3{font:600 13px Inter;color:var(--mute);margin:0}
-.id{font:700 15px "Inter Tight";background:var(--band);color:#fff;border-radius:6px;padding:3px 9px;flex:none}
-.head h2{font:600 18px/1.25 "Inter Tight";margin:0;flex:1}
+.dmg h3{font:600 var(--fs-small) var(--font-text);color:var(--mute);margin:0}
+.id{font:600 14px var(--font-code);background:var(--header);color:var(--header-text);border-radius:6px;padding:3px 9px;flex:none}
+.head h2{font:400 var(--fs-section)/1.25 var(--font-head);margin:0;flex:1}
 .chip{font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;flex:none}
 .chip.pass{color:var(--pass);background:color-mix(in srgb,var(--pass) 14%,transparent)}
-.chip.confirm{color:var(--conf);background:color-mix(in srgb,var(--conf) 16%,transparent)}
+.chip.confirm{color:var(--confirm);background:color-mix(in srgb,var(--confirm) 16%,transparent)}
 .chip.fail{color:var(--fail);background:color-mix(in srgb,var(--fail) 15%,transparent)}
 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .col{padding:12px 16px}.col+.col{border-left:1px solid var(--line)}
-.col h3{font:600 13px Inter;color:var(--mute);margin:0 0 6px}
+.col h3{font:600 var(--fs-small) var(--font-text);color:var(--mute);margin:0 0 6px}
 ul.chk{list-style:none;margin:0;padding:0}
 ul.chk li{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
-ul.chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--band)}
+ul.chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
 ul.chk label{cursor:pointer;overflow-wrap:anywhere}
 ul.chk input:checked+label{opacity:.55}
 .foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 10px 10px}
-button{font:600 15px Inter;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--in);outline-offset:2px}
-button.b-pass[aria-pressed=true]{background:var(--pass);color:#fff;border-color:var(--pass)}
-button.b-confirm[aria-pressed=true]{background:var(--conf);color:#1b1300;border-color:var(--conf)}
-button.b-fail[aria-pressed=true]{background:var(--fail);color:#fff;border-color:var(--fail)}
-.note{flex:1 1 220px;font:15px Inter;min-height:44px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+button{font:600 var(--fs-text) var(--font-text);min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--input);outline-offset:2px}
+/* hover: a verdict button fills with its own colour before it is picked; other buttons get the accent border */
+@media (hover:hover){button:hover{border-color:var(--accent)}button.b-pass[aria-pressed=false]:hover{border-color:var(--pass);color:var(--surface);background:var(--pass)}button.b-confirm[aria-pressed=false]:hover{border-color:var(--confirm);color:#1b1300;background:var(--confirm)}button.b-fail[aria-pressed=false]:hover{border-color:var(--fail);color:var(--surface);background:var(--fail)}button.primary:hover{filter:brightness(1.08)}}
+button.b-pass[aria-pressed=true]{background:var(--pass);color:var(--surface);border-color:var(--pass)}
+button.b-confirm[aria-pressed=true]{background:var(--confirm);color:#1b1300;border-color:var(--confirm)}
+button.b-fail[aria-pressed=true]{background:var(--fail);color:var(--surface);border-color:var(--fail)}
+.note{flex:1 1 220px;font:var(--fs-text) var(--font-text);min-height:44px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
 .sheet{display:grid;gap:10px;margin:10px 0 6px}
 .row{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.row.ref{border-color:color-mix(in srgb,var(--band) 45%,var(--line));background:var(--panel)}
+.row.ref{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:var(--panel)}
 .rl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:6px}
 .rl b{color:var(--ink);font-weight:600}
-.tag{font:600 12px Inter;padding:1px 8px;border-radius:99px;background:light-dark(#5f6b67,#7d8a85);color:#fff}
+.tag{font:600 12px var(--font-text);padding:1px 8px;border-radius:99px;background:var(--mute);color:var(--surface)}
 .tag.s{background:transparent;color:var(--mute);border:1px solid var(--line)}
 .eq{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:16px}
+/* damage boxes take the border colour of the reference rows (accent mixed with line) so they stand out */
 .eq input[readonly]{background:var(--panel);color:var(--ink);border-style:dashed}
-.eq input{width:5.2em;font:16px "JetBrains Mono",monospace;min-height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.eq input,.eq input[readonly]{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.eq input{width:5.2em;font:15px var(--font-code);min-height:44px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:right}
 .eq .w{white-space:nowrap}
-.eq button{margin-left:auto}
-.pct{font:600 14px Inter;color:var(--mute);margin-top:6px;min-height:20px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.eq button{margin-left:auto}.eq button.same{display:inline-flex;align-items:center;gap:6px}
+.pct{font:600 14px var(--font-text);color:var(--mute);margin-top:6px;min-height:20px;display:flex;flex-wrap:wrap;gap:4px 14px}
 .pct:empty{display:none}
 .ok{color:var(--pass)}.bad{color:var(--fail)}
-h2.sec{font:700 24px/1.1 "Inter Tight";margin:0 0 6px}
+h2.sec{font:400 var(--fs-section)/1.2 var(--font-head);margin:0 0 6px}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-button.primary{background:var(--band);color:#fff;border-color:var(--band)}
-pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;font:13px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;margin:12px 0 0}
+/* the main action uses the accent */
+/* Send, Copy and Clear buttons show an icon in place of their verb, then a capitalised word ("To Claude", "Results", "Log"); Clear this round is a bin icon alone; Next case ends with an arrow; full names stay in aria-label and title */
+button .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-inline-end:7px}
+button.icon-only{width:44px;padding:0}button.icon-only .ico{margin:0}
+/* Clear this round: filled in the danger colour, alone at the right end of the row (aligned with the cards' right edge) to avoid misclicks */
+#reset{margin-inline-start:auto;color:var(--surface);background:var(--fail);border-color:var(--fail)}
+@media (hover:hover){#reset:hover{border-color:var(--fail);filter:brightness(1.1)}}
+button .ico.end{margin-inline-end:0;margin-inline-start:7px}
+button.primary{background:var(--accent);color:light-dark(#fff,#120c0c);border-color:var(--accent)}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;font:var(--fs-code)/1.5 var(--font-code);white-space:pre-wrap;margin:12px 0 0}
 .sendst{font-size:14px;color:var(--mute);margin-top:8px;min-height:20px}
 .dlg{display:none;margin-top:10px;padding:12px;border:1px solid var(--fail);border-radius:8px}
 .dlg.open{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .small{font-size:13px;color:var(--mute)}
 .final{display:grid;gap:14px;margin-top:14px}
-.final label{display:block;font:600 15px Inter;margin-bottom:4px}
-.final textarea{width:100%;font:15px Inter;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
-.final textarea#wlog{font:13px/1.45 "JetBrains Mono",Consolas,monospace;white-space:pre;overflow-wrap:normal}
-.cmd{display:flex;align-items:flex-start;gap:6px;margin:4px 0;padding:6px 6px 6px 10px;border-radius:6px;background:var(--inbg);border:1px solid color-mix(in srgb,var(--in) 35%,transparent)}
-.cmd code{flex:1;color:var(--in);font:600 .9em/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.final label{display:block;font:600 var(--fs-text) var(--font-text);margin-bottom:4px}
+.final textarea{width:100%;font:var(--fs-text) var(--font-text);padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical}
+.final textarea#wlog{font:var(--fs-code)/1.45 var(--font-code);white-space:pre;overflow-wrap:normal}
+.cmd{display:flex;align-items:flex-start;gap:6px;margin:4px 0;padding:6px 6px 6px 10px;border-radius:6px;background:var(--input-bg);border:1px solid color-mix(in srgb,var(--input) 35%,transparent)}
+.cmd code{flex:1;color:var(--input);font:600 var(--fs-code)/1.45 var(--font-code);white-space:pre-wrap;overflow-wrap:anywhere}
 .cmd .tok{white-space:nowrap}
-.cmd .cp{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border-radius:5px;border:1px solid color-mix(in srgb,var(--in) 35%,transparent);background:transparent;color:var(--in);cursor:pointer}
+.cmd .cp{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border-radius:5px;border:1px solid color-mix(in srgb,var(--input) 35%,transparent);background:transparent;color:var(--input);cursor:pointer}
 .cmd .cp svg{width:15px;height:15px}
-.cmd .cp.ok{color:#16a34a;border-color:#16a34a}
-#wleg .dom{display:inline-block;background:#0c0c0c;border-radius:4px;padding:0 6px;margin:2px 2px 0 0;font:600 .85em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cmd .cp.ok{color:var(--pass);border-color:var(--pass)}
+#wleg .dom{display:inline-block;background:#0c0c0c;outline:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:4px;padding:0 6px;margin:2px 2px 0 0;font:600 .85em var(--font-code)}
 .setup{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;margin:0}
-.setup legend{font:600 15px Inter;padding:0 4px}
+.setup legend{font:400 17px var(--font-head);padding:0 4px}
 .setup .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.setup label{font:500 13px Inter;color:var(--mute);margin:0}
-.setup input{width:100%;font:15px Inter;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.setup select{width:100%;font:15px Inter;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.setup .asin{display:flex;align-items:center;gap:8px;margin:0 0 10px}.setup .asin input{width:20px;min-height:20px;margin:0}.setup .asin label{margin:0;color:var(--ink);font:500 15px Inter}.setup .asin select{width:auto;min-width:90px}.setup select:disabled{opacity:.45;background:var(--line);cursor:not-allowed}
+.setup label{font:500 var(--fs-small) var(--font-text);color:var(--mute);margin:0}
+.setup input{width:100%;font:var(--fs-text) var(--font-text);min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.setup select{width:100%;font:var(--fs-text) var(--font-text);min-height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.setup .asin{display:flex;align-items:center;gap:8px;margin:0 0 10px}.setup .asin input{width:20px;min-height:20px;margin:0}.setup .asin label{margin:0;color:var(--ink);font:500 var(--fs-text) var(--font-text)}.setup .asin select{width:auto;min-width:90px;min-height:0;height:28px;padding:0 4px;font-size:var(--fs-small);line-height:26px;border-radius:5px}.setup select:disabled{opacity:.45;background:var(--line);cursor:not-allowed}
+/* Save context: two columns split by a line. Left: As in run + Slot, then NG+ level + Bell point. Right: Tempering (set like As in run), then Slot 1 + Slot 2.
+   Each row holds two half-width fields; on phones the columns stack, a line between them. */
+.setup .cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 0}.setup .cols2 .stack{display:grid;gap:10px;align-content:start;padding-inline-end:20px}.setup .cols2 .sep{border-inline-start:1px solid var(--line);padding-inline:20px 0}.setup .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}.setup .pair .asin{margin:0;min-height:40px}.setup .pair .span2{grid-column:span 2;margin-top:16px}.setup .pair .asin:not(.span2) label{white-space:nowrap}
+@media (max-width:560px){.setup .cols2{grid-template-columns:minmax(0,1fr)}.setup .cols2 .stack{padding:0}.setup .cols2 .sep{border-inline-start:0;border-top:1px solid var(--line);padding:10px 0 0}.setup .pair .span2{margin-top:0}.setup .pair .asin select{min-width:56px}}
 .setup .chkf{display:flex;align-items:center;gap:8px;align-self:end;min-height:40px}.setup .chkf input{width:20px;min-height:20px;margin:0}.setup .chkf label{margin:0;color:var(--ink)}
-.setup .wide{grid-column:span 2}.setup .wide textarea{width:100%;font:15px/1.4 Inter;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;box-sizing:border-box}@media (max-width:560px){.setup .wide{grid-column:auto}}
-.setup .togw{display:flex}.setup .togw input{flex:1;min-width:0;border-radius:8px 0 0 8px;border-right:0;height:40px;box-sizing:border-box}.setup .tog{flex:0 0 40px;width:40px;height:40px;box-sizing:border-box;min-height:0;padding:0;margin:0;border:1px solid var(--line);border-left:0;background-clip:padding-box;border-radius:0 8px 8px 0;font:700 20px/38px Inter;color:#fff;background-color:#1a7f37;cursor:pointer}.setup .tog[aria-pressed="false"]{background-color:#cf222e}
+.setup .lab{display:block;font:500 var(--fs-small) var(--font-text);color:var(--mute);margin:0 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badges button.badge{min-height:0;height:30px;padding:0 12px;border-radius:99px;font:500 var(--fs-small) var(--font-text);background:var(--surface);color:var(--mute);border:1px solid var(--line);cursor:pointer}
+.badges button.badge[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+@media (hover:hover){.badges button.badge:hover{border-color:var(--accent);color:var(--ink)}.badges button.badge[aria-pressed="true"]:hover{color:var(--surface);filter:brightness(1.08)}}
+.setup .wide{grid-column:span 2}.setup .wide textarea{width:100%;font:var(--fs-text)/1.4 var(--font-text);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);resize:vertical;box-sizing:border-box}@media (max-width:560px){.setup .wide{grid-column:auto}}
+.setup .togw{display:flex}.setup .togw input{flex:1;min-width:0;border-radius:8px 0 0 8px;border-right:0;height:40px;box-sizing:border-box}.setup .tog{flex:0 0 40px;width:40px;height:40px;box-sizing:border-box;min-height:0;padding:0;margin:0;border:1px solid var(--line);border-left:0;background-clip:padding-box;border-radius:0 8px 8px 0;font:700 20px/38px var(--font-text);color:#fff;background-color:#2e6e3f;cursor:pointer}.setup .tog[aria-pressed="false"]{background-color:#b3141c}
 .rt{border-collapse:collapse;width:100%;margin:0 0 4px;font-size:.92em}.rt th{text-align:left;white-space:nowrap;padding:6px 14px 6px 0;vertical-align:top;font-weight:650}.rt td{padding:6px 0;vertical-align:top}.rt tr+tr th,.rt tr+tr td{border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}.rt tbody+tbody tr:first-child th,.rt tbody+tbody tr:first-child td{border-top:2px solid color-mix(in srgb,currentColor 30%,transparent)}
 @media (max-width:560px){.rt th,.rt td{display:block;white-space:normal}.rt th{padding:8px 0 0}.rt td{padding:2px 0 8px}.rt tr+tr td,.rt tbody+tbody tr:first-child td{border-top:0}}
-.fname{font:500 13px "JetBrains Mono",monospace;color:var(--mute);overflow-wrap:anywhere}
+.fname{font:500 var(--fs-small) var(--font-code);color:var(--mute);overflow-wrap:anywhere}
 @media(max-width:700px){.body{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:1px solid var(--line)}.strip a{height:28px;line-height:28px;font-size:11px}}
 @media(prefers-reduced-motion:no-preference){.case{transition:border-color .25s}}
 </style>
@@ -162,16 +211,22 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 <h2 class="sec">Send the results</h2>
 <p class="small" style="margin:0"><b>Send to Claude</b> posts the results to the thread, and attaches the UE4SS log as a file. <b>Copy results</b> gives the same results as a Markdown file in the results template v1 shape: paste it into <b>docs/testing/results/</b> under the name shown below. Progress is kept in this browser only.</p>
 <div class="final">
-<fieldset class="setup"><legend>Round setup</legend><div class="grid" id="setup"></div></fieldset>
+<fieldset class="setup"><legend>Round setup</legend>
+<div class="cols2"><div class="stack"><div class="grid" id="setup"></div></div>
+<div class="stack sep"><div><span class="lab" id="savet-l">Save type</span><div class="badges" id="savet" role="group" aria-labelledby="savet-l"></div></div></div></div></fieldset>
 <fieldset class="setup" id="sctx"><legend>Save context</legend>
-<div class="asin"><input type="checkbox" id="sc-as" data-sc="as"><label for="sc-as">As in run</label><select id="sc-asrun" data-sc="asrun" disabled aria-label="Reference run"><option value=""></option></select></div>
-<div class="grid">
-<div><label for="sc-slot">Name / slot</label><select id="sc-slot" data-sc="slot"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-<div><label for="sc-ng">NG+ level</label><select id="sc-ng" data-sc="ng"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
-<div class="chkf"><input type="checkbox" id="sc-temp" data-sc="temp"><label for="sc-temp">Tempering (the default Sanguine is tempered)</label></div>
-<div><label for="sc-bell">Bell point</label><input id="sc-bell" data-sc="bell" type="text"></div>
-<div><label for="sc-w1">Weapons equipped: Slot 1</label><input id="sc-w1" data-sc="w1" type="text"></div>
-<div><label for="sc-w2">Weapons equipped: Slot 2</label><input id="sc-w2" data-sc="w2" type="text"></div>
+<div class="cols2">
+<div class="stack">
+<div class="pair"><div class="asin"><input type="checkbox" id="sc-as" data-sc="as"><label for="sc-as">As in run</label><select id="sc-asrun" data-sc="asrun" disabled aria-label="Reference run"><option value=""></option></select></div>
+<div><label for="sc-slot">Slot</label><select id="sc-slot" data-sc="slot"><option value=""></option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div></div>
+<div class="pair"><div><label for="sc-ng">NG+ level</label><select id="sc-ng" data-sc="ng"><option value=""></option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+<div><label for="sc-bell">Bell point</label><input id="sc-bell" data-sc="bell" type="text"></div></div>
+</div>
+<div class="stack sep">
+<div class="pair"><div class="asin span2"><input type="checkbox" id="sc-temp" data-sc="temp"><label for="sc-temp">Tempering (the default Sanguine is tempered)</label></div></div>
+<div class="pair"><div><label for="sc-w1">Weapons equipped: Slot 1</label><input id="sc-w1" data-sc="w1" type="text"></div>
+<div><label for="sc-w2">Weapons equipped: Slot 2</label><input id="sc-w2" data-sc="w2" type="text"></div></div>
+</div>
 </div></fieldset>
 <div><label for="rnote">Notes for the whole round</label><textarea id="rnote" rows="3" placeholder="Anything that does not belong to one case: what you noticed, questions, ideas"></textarea></div>
 <div><label for="wlog">UE4SS log</label><textarea id="wlog" rows="6" spellcheck="false" placeholder="After the last case: open PBZ\platform\steam\ue4ss\UE4SS.log in Notepad, press Ctrl+A, Ctrl+C, and paste here (before you relaunch the game, which starts a new log)"></textarea>
@@ -179,11 +234,11 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 <div class="small">Results file: <span class="fname" id="rname"></span></div>
 </div>
 <div class="act">
-<button class="primary" id="send" disabled>Send to Claude</button>
-<button id="copy">Copy results</button>
-<button id="copylog">Copy log</button>
-<button id="next">Go to next case</button>
-<button id="reset">Clear this round</button>
+<button class="primary" id="send" disabled aria-label="Send to Claude" title="Send to Claude"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>To Claude</button>
+<button id="copy" aria-label="Copy results" title="Copy results"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="lbl">Results</span></button>
+<button id="copylog" aria-label="Copy log" title="Copy log"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="lbl">Log</span></button>
+<button id="next" aria-label="Go to next case" title="Go to next case">Next case<svg class="ico end" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+<button id="reset" class="icon-only" aria-label="Clear this round" title="Clear this round"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
 </div>
 <div class="sendst" id="sendst" aria-live="polite">Checking whether sending is available...</div>
 <div class="dlg" id="dlg" role="alertdialog" aria-label="Clear this round"><span>Clear every tick, result, note and number?</span><button class="b-fail" aria-pressed="true" id="yes">Clear</button><button id="no">Keep</button></div>
@@ -202,7 +257,8 @@ const TESTED = 'build `1.0.0+stage-2.1.2.r3`, which logs config array sizes only
 const LOOKING = 'Q1 Mo Yuan\'s data to Q4 Player fit in his first fight, without the run 2 crash.';
 const TOGGLE = [];
 const WATCH = [];
-const SETUP = {'Game build': '26936481', 'UE4SS': '4.0.0', 'Mods Menu': '1.5.0', 'Mods Menu UE4SS Bridge': '0.3.1', 'Save type': 'NG, first-fight save'};
+const SETUP = {'Game build': '26936481', 'UE4SS': '4.0.0', 'Mods Menu': '1.5.0', 'Mods Menu UE4SS Bridge': '0.3.1'};
+const SAVE_TYPES = ['NG', 'NG+', 'Untempered', 'Tempered', 'Upgrades unlocked', 'Any save'];
 const CASES = [
  {id:'M-1',t:'Install and start',steps:['In UEMM, install {b:mo-yuan-sanguine-1.0.0+stage-2.1.2.r3-dev.zip} (any name is fine: the hash is what counts) over the old build; check {b:MoYuanSanguine} is enabled.','Start {b:watch-log.ps1 -OnlyMod -Probe}, then {i:Relaunch} the game and wait on the main menu.'],
   pass:['{l:start 1.0.0+stage-2.1.2.r3 · UE4SS 4.0.0 · Lua 5.4}','{l:hook AbilityTask_PlayMontageAndWait:CreatePlayMontageAndWaitProxy registered}, {l:hook AnimInstance:Montage_Play registered}, {l:hook Character:PlayAnimMontage registered}, {l:hook GameplayAbility:K2_CommitAbility registered} (a {b:failed} one is a finding: mark To confirm and note which)','{l:events and tempering watch on}, {l:moyuan scan on}, {l:montage and ability watch on}','No {n:[error]}']},
@@ -280,7 +336,7 @@ function lineHtml(k, editable) {
   const box = (f, w) => `<input id="${p}-${k}-${f}" ${editable ? `data-d="${k}" data-f="${f}" inputmode="numeric"` : 'readonly tabindex="-1"'} autocomplete="off" aria-label="${esc(t)}: ${w}">`;
   return `<div class="row${ref ? ' ref' : ''}"><div class="rl">${editable ? '' : `<span class="id">${id}</span>`}<b>${esc(t)}</b><span class="tag${ref ? '' : ' s'}">${ref ? sc(v) + ' reference' : sc(v)}</span></div>
   <div class="eq">${box('x','damage instances')}<span class="w">Dmg Instances (</span>${box('y','hits')}<span class="w">Hits) =</span>${box('z','total damage')}<span class="w">dmg</span>
-  ${editable && !ref ? `<button type="button" data-same="${k}" data-label="Same as ${sc(v)} reference">Same as ${sc(v)} reference</button>` : ''}</div><div class="pct" id="${p}p-${k}"></div></div>`;
+  ${editable && !ref ? `<button type="button" class="same" data-same="${k}" aria-label="Same as ${sc(v)} reference">Same as <span class="tag">${sc(v)} reference</span></button>` : ''}</div><div class="pct" id="${p}p-${k}"></div></div>`;
 }
 
 document.title = TITLE;
@@ -310,7 +366,7 @@ casesEl.innerHTML = CASES.map(c => {
   <textarea class="note" rows="1" data-c="${c.id}" placeholder="Notes (what you saw, numbers)"></textarea></div></article>`;
 }).join('');
 
-for (const f of FIGURES) document.getElementById(f.before).insertAdjacentHTML('beforebegin', `<figure class="case" style="padding:16px;margin:0 0 16px"><h2 class="sec" style="margin-top:0">${esc(f.title)}</h2><img src="${esc(f.src)}" alt="${esc(f.alt)}" style="max-width:100%;height:auto;display:block">${f.caption ? `<figcaption class="small">${esc(f.caption)}</figcaption>` : ''}</figure>`);
+FIGURES.forEach((f, n) => document.getElementById(f.before).insertAdjacentHTML('beforebegin', `<section class="case" style="padding:16px;margin:0 0 16px"><h2 class="sec" style="margin-top:0">${esc(f.title)}</h2><figure class="fig" style="margin:8px 0 0">${f.srcDark ? `<picture><source media="(prefers-color-scheme: dark)" srcset="${esc(f.srcDark)}"><img class="dark-ready" src="${esc(f.src)}" alt="${esc(f.alt)}"></picture>` : `<img src="${esc(f.src)}" alt="${esc(f.alt)}">`}<figcaption><b>Figure ${n + 1}.</b> ${esc(f.caption || f.alt)}</figcaption></figure></section>`));
 
 // A round without damage lines drops the Damage sheet section by itself.
 if (!SHEET.length) document.getElementById('damage').remove();
@@ -382,7 +438,7 @@ casesEl.addEventListener('click', e => {
   const same = e.target.closest('button[data-same]');
   if (same) {
     const k = same.dataset.same, r = REF[row(k)[3]];
-    if (F.every(x => val(r, x) === '')) { same.textContent = 'Reference is empty'; setTimeout(() => { same.textContent = same.dataset.label; }, 1800); return; }
+    if (F.every(x => val(r, x) === '')) { const keep = same.innerHTML; same.textContent = 'Reference is empty'; setTimeout(() => { same.innerHTML = keep; }, 1800); return; }
     S.sheet[k] = Object.assign({}, S.sheet[r]); save(); fill(); paint(); return;
   }
   const b = e.target.closest('button[data-r]'); if (!b) return;
@@ -403,6 +459,7 @@ function summary() {
     '## Round setup', '',
     '| | |', '| :--- | :--- |', `| **Stage** | ${STAGE.id} · ${cell(STAGE.name)} |`, `| **Build tag** | \`${BUILD}\` |`, `| **Date** | ${cell(val0('Date'))} |`];
   for (const k of Object.keys(SETUP)) L.push(`| **${k}** | ${[cell(val0(k)), TOGGLE.includes(k) ? (togOn(k) ? 'enabled' : 'disabled') : ''].filter(Boolean).join(', ') || 'none'} |`);
+  L.push(`| **Save type** | ${saveOn().map(cell).join(', ') || 'not given'} |`);
   L.push('', '## Save context', '', ...ctxMd(), '', '## Cases', '',
     '| Case | Verdict | Evidence (log lines) | Notes |', '| :--- | :--- | :--- | :--- |');
   for (const c of CASES) {
@@ -429,18 +486,16 @@ function summary() {
 const out = document.getElementById('out');
 document.getElementById('copy').addEventListener('click', async e => {
   const text = summary(); out.hidden = false; out.textContent = text;
-  try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied'; }
-  catch (err) { e.target.textContent = 'Select the text below'; const r = document.createRange(); r.selectNodeContents(out); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
-  setTimeout(() => { e.target.textContent = 'Copy results'; }, 2500);
+  const lbl = e.currentTarget.querySelector('.lbl');
+  try { await navigator.clipboard.writeText(text); lbl.textContent = 'Copied'; }
+  catch (err) { lbl.textContent = 'Select the text below'; const r = document.createRange(); r.selectNodeContents(out); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  setTimeout(() => { lbl.textContent = 'Results'; }, 2500);
 });
 
 // Round setup (confirmed or corrected by the tester) and save context.
 const setupEl = document.getElementById('setup');
 const SKEYS = ['Date', ...Object.keys(SETUP)];
-// Save type holds a sentence: it spans the rest of its row and wraps on two lines, so it reads in full.
-setupEl.innerHTML = SKEYS.map((k, n) => k === 'Save type'
-  ? `<div class="wide"><label for="su${n}">${esc(k)}</label><textarea id="su${n}" data-s="${esc(k)}" rows="2" autocomplete="off"></textarea></div>`
-  : TOGGLE.includes(k)
+setupEl.innerHTML = SKEYS.map((k, n) => TOGGLE.includes(k)
   ? `<div><label for="su${n}">${esc(k)}</label><div class="togw"><input id="su${n}" data-s="${esc(k)}" autocomplete="off"><button type="button" class="tog" data-t="${esc(k)}"></button></div></div>`
   : `<div><label for="su${n}">${esc(k)}</label><input id="su${n}" data-s="${esc(k)}" autocomplete="off"></div>`).join('');
 // Enabled / disabled toggle glued to the end of a setup field: green with a white check = enabled, red with a white cross = disabled.
@@ -449,8 +504,16 @@ function paintTog() {
     b.setAttribute('aria-pressed', on); b.textContent = on ? '✓' : '✕'; b.setAttribute('aria-label', `${b.dataset.t} ${on ? 'enabled' : 'disabled'}`); b.title = on ? 'Enabled: click to set disabled' : 'Disabled: click to set enabled'; }
 }
 setupEl.addEventListener('click', e => { const b = e.target.closest('.tog'); if (!b) return; (S.setup = S.setup || {})[b.dataset.t + ':on'] = !togOn(b.dataset.t); save(); paintTog(); });
+// Save type badges: off by default; a click turns one on or off. Results list the badges that are on, in SAVE_TYPES order.
+const savetEl = document.getElementById('savet');
+const saveOn = () => SAVE_TYPES.filter(t => ((S.setup || {}).saveTypes || []).includes(t));
+savetEl.innerHTML = SAVE_TYPES.map(t => `<button type="button" class="badge" data-st="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+function paintSaveTypes() { const on = saveOn(); for (const b of savetEl.querySelectorAll('.badge')) b.setAttribute('aria-pressed', on.includes(b.dataset.st)); }
+savetEl.addEventListener('click', e => { const b = e.target.closest('.badge'); if (!b) return; const t = b.dataset.st, on = saveOn();
+  (S.setup = S.setup || {}).saveTypes = on.includes(t) ? on.filter(x => x !== t) : [...on, t]; save(); paintSaveTypes(); });
 const rnameEl = document.getElementById('rname');
 function fillSetup() {
+  paintSaveTypes();
   for (const i of setupEl.querySelectorAll('input, textarea')) i.value = val0(i.dataset.s);
   paintTog();
   document.getElementById('sc-asrun').innerHTML = '<option value=""></option>' + Array.from({length: RUN - 1}, (_, i) => `<option>${i + 1}</option>`).join('');
@@ -489,13 +552,13 @@ rnote.value = S.note || ''; wlog.value = S.log || ''; showSize();
 rnote.addEventListener('input', () => { S.note = rnote.value; save(); });
 wlog.addEventListener('input', () => { S.log = wlog.value; save(); showSize(); });
 document.getElementById('copylog').addEventListener('click', async e => {
-  const b = e.target;
+  const b = e.currentTarget.querySelector('.lbl');
   if (!wlog.value.trim()) { b.textContent = 'Nothing pasted'; }
   else {
     try { await navigator.clipboard.writeText(`${LOGNAME}\n${wlog.value}`); b.textContent = 'Copied'; }
     catch (err) { wlog.focus(); wlog.select(); b.textContent = 'Press Ctrl+C'; }
   }
-  setTimeout(() => { b.textContent = 'Copy log'; }, 2500);
+  setTimeout(() => { b.textContent = 'Log'; }, 2500);
 });
 
 // Uploads a text file through the assets capability; resolves its id, or throws.

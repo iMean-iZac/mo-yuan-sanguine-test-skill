@@ -9,15 +9,29 @@ All notable changes to these tools are listed here. The format follows
 
 ### Changed
 
+- Round page: the Save type box is now a row of badges (`SAVE_TYPES` in the EDIT block), all off at first, on the right of the Round setup box; the tester clicks the ones that fit.
 - Test round page template: the rules band is one two-column table (bold label, text, thin row lines).
   The lexicon (Reload, Relaunch, Live log, Probe key) is its first rows; the round's own rules follow
   from a new `RULES` list in the EDIT block (`[label, text]` rows, same markup as `CASES`), replacing
   the single dense paragraph. On phones each label sits above its text. The table sits in a "Rules and words used"
   card with a collapse arrow, like a case card; open or closed is kept with the round.
-- Every card header (rules and cases) uses the light green of the page subtitle, with dark green text. No change to watch-log, so no
-  release.
+- Every card header (rules and cases) uses the light green of the page subtitle, with dark green text
+  (replaced by the Sanguine Dusk card head below).
+- Sanguine Dusk theme for every document (`theme/sanguine-dusk.css`, roles and rules in `theme/THEME.md`):
+  warm paper, wine header band, copper accent, one meaning per colour (red = danger or Not pass only,
+  amber = waits on you or To confirm only). Headings in ZCOOL XiaoWei, text in Inter, code and log lines
+  in JetBrains Mono. The test round page template, its examples and md-view use it; each page keeps a copy
+  that `scripts/sync-theme.py` writes and CI checks.
+- md-view: Ember (bold) becomes the theme accent and Amber (links) the theme link colour; version tags
+  keep their blue. Charts get the theme colours, ZCOOL XiaoWei labels and shapes by meaning (circle = start
+  or done, diamond = waits on you, rounded box = step, dashed pill = stop), open chevron arrows and curved
+  links; standard `classDef` lines switch to dark values in dark mode. Charts and pictures are framed and
+  numbered ("Figure N.", caption from `%% caption:` or the alt text).
+- Test round page: `FIGURES` pictures are framed and numbered ("Figure N.").
 
-## [0.4.0] - unreleased
+No change to watch-log, so no release.
+
+## [0.4.0] - 2026-12-19
 
 ### Added
 

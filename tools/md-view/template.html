@@ -2,32 +2,70 @@
 <title>{{TITLE}}</title>
 <meta name="claude:search" content="{{SEARCH}}">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#666,#9a9a9a);--line:light-dark(#ddd,#333);--head:light-dark(#f4f4f4,#1d1d1d);--ember:light-dark(#c2381a,#ff7a57);--amber:light-dark(#b45309,#f59e0b);--tag:light-dark(#0969da,#4493f8)}
+/* THEME sanguine-dusk BEGIN */
+/* Sanguine Dusk theme 1.0.0: one look for every document of the project.
+   Source of truth: theme/sanguine-dusk.css in mo-yuan-sanguine-test-skill. Read theme/THEME.md first.
+   Pages copy this block between the THEME markers; scripts/sync-theme.py writes the copies and CI checks them. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=ZCOOL+XiaoWei&display=swap");
+:root{color-scheme:light dark;
+/* page */
+--bg:light-dark(#f8f3ef,#120c0c);--surface:light-dark(#fffaf7,#1b1212);--ink:light-dark(#241414,#f1e4df);
+--mute:light-dark(#75605b,#b09a94);--line:light-dark(#e6d6d0,#352424);
+/* page header band and card headers */
+--header:light-dark(#4a0d14,#2a080c);--header-text:#fbeee8;--header-sub:#e0a07a;--card-head:light-dark(#f3dfd6,#2b1a1a);
+/* meaning colours: one meaning each (THEME.md) */
+--accent:light-dark(#b4552b,#f08a5d);--link:light-dark(#9c3b1c,#f2a07b);
+--input:light-dark(#2f4f78,#a4c3ea);--log:light-dark(#355e3b,#a6d6ad);
+--pass:light-dark(#2e6e3f,#82cc94);--confirm:light-dark(#a5660a,#f0b65a);--fail:light-dark(#b3141c,#ff7a7a);
+/* figure step stroke: wine in light, copper in dark */
+--step:light-dark(#4a0d14,#f08a5d);
+/* soft backgrounds made from the meaning colours */
+--input-bg:color-mix(in srgb,var(--input) 9%,var(--surface));--log-bg:color-mix(in srgb,var(--log) 9%,var(--surface));
+--fail-bg:color-mix(in srgb,var(--fail) 8%,var(--surface));
+/* charts, in this order */
+--chart-1:#4a0d14;--chart-2:#b4552b;--chart-3:#d9a441;--chart-4:#6a5a7a;--chart-5:#2e6e3f;
+/* type */
+--font-head:"ZCOOL XiaoWei","Songti SC",serif;--font-text:Inter,system-ui,sans-serif;--font-code:"JetBrains Mono",Consolas,ui-monospace,monospace;
+--fs-title:28px;--fs-section:19px;--fs-text:15px;--fs-small:13px;--fs-code:13px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* figures: pictures and charts sit in a thin frame with a "Figure N." caption under them */
+figure.fig{margin:14px 0 20px}
+figure.fig>img,figure.fig>picture>img,figure.fig>svg,figure.fig>.pic{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+/* dark theme: a picture with no dark version of its own is dimmed, so a light picture does not glare */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) figure.fig>img:not(.dark-ready){filter:brightness(.78) contrast(1.05)}}
+:root[data-theme=dark] figure.fig>img:not(.dark-ready){filter:brightness(.78) contrast(1.05)}
+figure.fig>figcaption{margin-top:6px;font:var(--fs-small)/1.45 var(--font-text);color:var(--mute)}
+figure.fig>figcaption b{font:400 14px var(--font-head);color:var(--ink);margin-inline-end:.35em}
+/* THEME END */
+/* md-view roles (THEME.md): bold = accent, links = link colour, versions = tag badges in their own blue. */
+:root{--tag:light-dark(#0969da,#4493f8)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-text)/1.6 var(--font-text);overflow-x:clip}
 main{max-width:1240px;margin:0 auto;padding:24px 20px 48px;text-align:start}
-.src{color:var(--mute);font-size:13px;margin:0 0 4px}
-h1{font-size:40px;line-height:1.05;margin:0 0 12px}
-h2{font-size:24px;margin:36px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ember)}
-h3{font-size:18px;margin:24px 0 8px}
+.src{color:var(--mute);font-size:var(--fs-small);margin:0 0 4px}
+h1,h2,h3{font-family:var(--font-head);font-weight:400}
+h1{font-size:var(--fs-title);line-height:1.15;margin:0 0 12px}
+h2{font-size:var(--fs-section);margin:36px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+h3{font-size:17px;margin:24px 0 8px}
 p,li{max-width:75ch}
-table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:var(--fs-small);background:var(--surface)}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
-th{background:var(--head)}
+th{background:var(--card-head)}
 .idcol td:first-child{font-weight:700;white-space:nowrap}
-code{font-size:.9em;padding:0 4px;border-radius:4px;background:var(--head);overflow-wrap:anywhere}
-a{color:var(--amber);text-decoration:underline;font-style:italic}
-strong{color:var(--ember);font-weight:700;text-decoration:none}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
-.wf{color:var(--ember);font-weight:600;text-decoration:none}
-.mmd{margin:12px 0 20px}.mmd pre.mermaid{background:none;padding:0;text-align:center;overflow-x:auto}.mmd pre.mermaid svg{max-width:100%;height:auto}.mmd details{margin-top:6px;font-size:13px;color:var(--mute)}.mmd details pre{text-align:start;overflow-x:auto}
-.tag{display:inline-flex;align-items:center;gap:.3em;padding:0 .55em;border:1px solid color-mix(in srgb,var(--tag) 40%,transparent);border-radius:2em;background:color-mix(in srgb,var(--tag) 10%,transparent);color:var(--tag);font:600 .85em/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;vertical-align:.05em}.tag::before{content:'';inline-size:.9em;block-size:.9em;background:currentColor;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z'/></svg>") no-repeat center/contain;opacity:.7}
+code{font:var(--fs-code) var(--font-code);padding:0 4px;border-radius:4px;background:var(--card-head);overflow-wrap:anywhere}
+pre code{background:none;padding:0}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+a{color:var(--link);text-decoration:underline;font-style:italic}
+strong{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}}
+.wf{color:var(--accent);font-weight:600;text-decoration:none}
+.mmd pre.mermaid{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;text-align:center;overflow-x:auto}.mmd pre.mermaid svg{max-width:100%;height:auto}.mmd details{margin-top:4px;font-size:var(--fs-small);color:var(--mute)}.mmd details pre{text-align:start}
+.tag{display:inline-flex;align-items:center;gap:.3em;padding:0 .55em;border:1px solid color-mix(in srgb,var(--tag) 40%,transparent);border-radius:2em;background:color-mix(in srgb,var(--tag) 10%,transparent);color:var(--tag);font:600 .85em/1.6 var(--font-code);white-space:nowrap;vertical-align:.05em}.tag::before{content:'';inline-size:.9em;block-size:.9em;background:currentColor;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z'/></svg>") no-repeat center/contain;opacity:.7}
 td strong{color:inherit}
-em strong,strong em,td em strong,td strong em{color:var(--ember);font-weight:700;font-style:normal}
+em strong,strong em,td em strong,td strong em{color:var(--accent);font-weight:700;font-style:normal}
 td.empty{color:var(--mute);font-style:italic}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"></head><body><main>
+</head><body><main>
 <p class="src">{{SOURCE}}</p>
 {{BODY}}
 </main><script>{for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i++;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}</script></body></html>
